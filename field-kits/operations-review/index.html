@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 SQLite 和中文 Jupyter Notebook 按原始行号复核电商退款金额、重复流水与 SKU 上架描述。附可下载的合成数据库和重建 SQL。">
+  <link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/field-kits/operations-review/">
+  <title>运营交接双练习 · 退款和 SKU 复核</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #182e36; font: 1rem/1.72 system-ui, "Microsoft YaHei", sans-serif; background: #f4f7f7; }
+    main { width: min(47rem, calc(100% - 2rem)); margin: 2.4rem auto; }
+    h1 { line-height: 1.18; font-size: clamp(2rem, 6vw, 3.1rem); margin: 1rem 0; }
+    h2 { margin: 0 0 .45rem; line-height: 1.25; }
+    a { color: #075a58; text-underline-offset: .15em; }
+    section { padding: 1.1rem 1.4rem; margin: 1rem 0; background: #fff; border: 1px solid #cfdddb; border-radius: .55rem; }
+    ul { margin: .4rem 0; padding-inline-start: 1.2rem; }
+    li { margin-block: .38rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="返回"><a href="../../">交付核对台</a></nav>
+    <h1>运营交接双练习</h1>
+    <p>下载合成数据库，用同一个 Notebook 复核退款流水和 SKU 上架描述。两题都要把结论交回原文件和原行号。</p>
+    <section aria-labelledby="download">
+      <h2 id="download">下载和执行</h2>
+      <ul>
+        <li><a href="%E8%BF%90%E8%90%A5%E5%A4%8D%E6%A0%B8.sqlite" download>下载 SQLite 数据库</a>，也可用 SQLite 工具直接打开。</li>
+        <li><a href="%E4%BB%8E%E6%BA%90%E6%B5%81%E6%B0%B4%E5%92%8CSKU%E5%8E%9F%E4%BB%B6%E5%A4%8D%E6%A0%B8%E4%BA%A4%E6%8E%A5.ipynb" download>下载 Jupyter Notebook</a>，与数据库放在同一目录，使用 Python 3 内核运行全部单元。</li>
+        <li><a href="%E8%BF%90%E8%90%A5%E5%A4%8D%E6%A0%B8.sql" download>下载重建 SQL</a>，可在空白数据库中重建表、样例和审核视图。</li>
+      </ul>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">执行后核对这两个结果</h2>
+      <ul>
+        <li>退款正常例净额为 <strong>193.60 元</strong>。同一流水在第 2、4 行出现两个金额时，净额保留为空。<a href="https://claudeu.com/guides/refund-ledger-handoff/?from=operations-notebook-refund">查看两份原始退款算例</a></li>
+        <li>SKU 七条描述里，三条可用、两条冲突、两条待核。<a href="https://claudeu.com/practice/sku-claims-review/?from=operations-notebook-sku">查看原始规格和审核练习</a></li>
+      </ul>
+      <p>材料由 CChello 团队整理。<a href="https://github.com/m8500321/delivery-evidence-check/tree/main/field-kits/operations-review">来源文件与复核说明</a></p>
+    </section>
+  </main>
+</body>
+</html>
