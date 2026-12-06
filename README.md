@@ -20,6 +20,7 @@
 
 - [周报流水复核 Skill](skills/)可安装到项目，附三份合成账单和只读复算脚本。
 - [运营退款周报复核练习](field-kits/refund-handoff/) 用同一张合成表演示两笔退款、重复实付和冲突行如何影响净额。
+- [运营交接 SQLite 与 Notebook](field-kits/operations-review/) 从源流水、退款净额和 SKU 规格逐条复算，附可重建的合成数据库。
 
 ## 开始
 
