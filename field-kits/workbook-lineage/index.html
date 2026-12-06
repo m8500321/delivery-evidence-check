@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="下载报表和台账工作簿，区分 Excel 公式的保存缓存、当前来源和来源缺失。">
+<link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/field-kits/workbook-lineage/">
+<title>跨工作簿底稿复核练习</title>
+<style>
+:root { background:#f6f3eb; color:#243949; font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { width:min(47rem,calc(100% - 2rem)); margin:2rem auto; }
+nav { margin-bottom:1rem; }
+header { padding:1.1rem 0 1rem; border-block:4px solid #233b50; border-bottom-width:1px; }
+h1 { margin:0; font:700 clamp(1.85rem,6vw,3rem)/1.2 "Songti SC","SimSun",Georgia,serif; }
+h2 { margin:0 0 .4rem; font-size:1.18rem; }
+p { margin:.6rem 0; }
+a { color:#155972; text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:2px solid #155972; outline-offset:3px; }
+section,details { background:#fffdf7; border:1px solid #bac5cb; padding:1rem; margin:1rem 0; min-width:0; }
+.steps { display:grid; grid-template-columns:1fr 1.25fr; gap:1rem; }
+.steps section { margin-bottom:0; }
+ul,ol { padding-left:1.5rem; margin:.4rem 0; }
+li + li { margin-top:.35rem; }
+summary { cursor:pointer; font-weight:700; }
+dl { margin-top:.7rem; }
+dt { font-weight:700; }
+dd { margin:0 0 .5rem; }
+footer { border-top:1px solid #bac5cb; margin:1.4rem 0; padding:.65rem 0; }
+@media(max-width:39rem) { .steps { display:block; } }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="返回"><a href="../operations-review/">运营交接双练习</a></nav>
+  <header><h1>跨工作簿底稿复核练习</h1><p>同一格金额来自两份文件。先查报表保存值，再确认现在能从哪一格读到证据。</p></header>
+  <div class="steps">
+    <section><h2>下载合成原件</h2>
+      <ul><li><a href="workbook-lineage.zip" download>完整离线练习包 ZIP</a></li>
+      <li><a href="Summary.xlsx" download>报表工作簿 XLSX</a></li>
+      <li><a href="Current-ledger.xlsx" download>当前台账 XLSX</a></li></ul>
+    </section>
+    <section><h2>复核三种情况</h2>
+      <ol><li>解压 ZIP，先读 <code>Summary!C6</code> 的已保存值。</li>
+      <li>顺着关系找到 <code>Ledger!C6</code>，记录当前来源值和差额。</li>
+      <li>在副本里移开台账，观察缺源时应该保留哪些证据。</li></ol>
+      <p>Python 3 可直接运行包内的 <code>inspect_lineage.py</code>，读取本机文件。</p>
+    </section>
+  </div>
+  <details><summary>打开复算答案</summary><dl>
+    <dt>保存缓存</dt><dd>报表为 <strong>120 元</strong>，通过编号 [1] 的本地关系指向同目录台账。</dd>
+    <dt>来源可读</dt><dd>当前源格为 <strong>150 元</strong>，当前值减缓存是 <strong>30 元</strong>。</dd>
+    <dt>来源缺失</dt><dd>保留已保存的 120 元，当前值和差额留空。真实的源值 0 会保留为数值。</dd>
+  </dl></details>
+  <footer><p>CChello 团队整理，工作簿中的项目和金额均为合成示例。<a href="https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas">Microsoft 的公式与缓存说明</a></p></footer>
+</main>
+</body>
+</html>
