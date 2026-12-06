@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="練習用訂單、平台撥款批次及銀行流水核對分袋出貨、部分退款與次日入賬。">
+<link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/regions/hk/payout-reconciliation/">
+<title>香港網店收款對數練習</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; background:#eef4f1; color:#192f29; font:1rem/1.64 system-ui, sans-serif; }
+main { max-width:49rem; width:calc(100% - 2rem); margin:2rem auto; }
+h1 { line-height:1.2; font-size:clamp(1.8rem,6vw,2.8rem); }
+section, details { background:#fff; padding:1rem; margin:1.2rem 0; border:1px solid #c8dbd2; border-radius:.4rem; }
+h2 { margin:0 0 .5rem; }
+a { color:#075c49; text-underline-offset:.15em; }
+.table-wrap { overflow:auto; }
+table { border-collapse:collapse; width:100%; min-width:31rem; }
+th, td { text-align:left; padding:.42rem; border-bottom:1px solid #dce7e2; }
+th { background:#eff6f2; }
+summary { cursor:pointer; font-weight:700; }
+</style></head>
+<body><main>
+<nav aria-label="返回"><a href="../">其他香港網店練習</a></nav>
+<h1>網店收咗 HK$760，點解銀行暫時只入 HK$485？</h1>
+<p>四張合成訂單、兩個撥款批次。試分清已收、退款、手續費、銀行已入賬和待撥款。練習截數為 12 月 6 日 23:59 香港時間。</p>
+<section><h2>1. 訂單與出貨</h2><div class="table-wrap" role="region" tabindex="0" aria-label="訂單摘要"><table><thead><tr><th scope="col">訂單</th><th scope="col">訂單金額</th><th scope="col">後台記錄</th></tr></thead><tbody><tr><td>HK-101</td><td>320.00</td><td>已扣款，分兩袋出貨。</td></tr><tr><td>HK-102</td><td>180.00</td><td>已扣款，分兩袋出貨。其後同一張單部分退款。</td></tr><tr><td>HK-103</td><td>260.00</td><td>已扣款，等緊出貨。</td></tr><tr><td>HK-104</td><td>140.00</td><td>待付款。截數時未扣款。</td></tr></tbody></table></div></section>
+<section><h2>2. 平台收支</h2><div class="table-wrap" role="region" tabindex="0" aria-label="平台流水"><table><thead><tr><th scope="col">平台記錄</th><th scope="col">訂單</th><th scope="col">撥款批次</th><th scope="col">已扣款</th><th scope="col">已退款</th><th scope="col">手續費</th></tr></thead><tbody><tr><td>P01</td><td>HK-101</td><td>B01</td><td>320.00</td><td>0.00</td><td>9.60</td></tr><tr><td>P02</td><td>HK-102</td><td>B01</td><td>180.00</td><td>0.00</td><td>5.40</td></tr><tr><td>P03</td><td>HK-103</td><td>B02</td><td>260.00</td><td>0.00</td><td>7.80</td></tr><tr><td>P04</td><td>HK-102</td><td>B02</td><td>0.00</td><td>40.00</td><td>0.00</td></tr></tbody></table></div></section>
+<section><h2>3. 銀行入賬</h2><div class="table-wrap" role="region" tabindex="0" aria-label="截數前及翌日銀行流水"><table><thead><tr><th scope="col">銀行記錄</th><th scope="col">入賬日期</th><th scope="col">付款附言</th><th scope="col">入賬金額</th></tr></thead><tbody><tr><td>BK01</td><td>2026-12-04</td><td>B01</td><td>485.00</td></tr><tr><td>BK02</td><td>2026-12-07</td><td>B02</td><td>212.20</td></tr></tbody></table></div>
+<p>12 月 7 日的 BK02 在截數之後，用來做下一更的覆核。</p></section>
+<p><a href="payout-ledger.tsv" download>下載平台及銀行原件 TSV</a></p>
+<details><summary>展開答案和交更紀錄</summary>
+<p>三張單已扣款，合共 HK$760.00。分袋出貨屬同一訂單，退款 HK$40.00 在 B02 撥款批次扣減。手續費合共 HK$22.80。</p>
+<ul><li><strong>B01 已入賬 HK$485.00</strong>，證據為 BK01。</li><li><strong>B02 截數時待撥 HK$212.20</strong>，證據為 P03、P04。下一更按 BK02 核實翌日入賬。</li><li>HK-104 仍待付款。三張扣款單的淨額共 <strong>HK$697.20</strong>。</li></ul>
+</details>
+<footer><p>CChello 團隊整理。資料和平台計算規則均為合成練習。 <a href="https://claudeu.com/practice/hk-checkout/?from=hk-payout-pages">續做香港網店免運練習</a></p></footer>
+</main></body></html>
