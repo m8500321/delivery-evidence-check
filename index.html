@@ -22,6 +22,7 @@
       color: var(--ink);
       background: var(--paper);
     }
+    :root[lang="ru"] { --serif: Georgia, "Times New Roman", serif; --sans: "Segoe UI", Verdana, sans-serif; }
 
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
@@ -69,7 +70,7 @@
     th:nth-child(4) { width: 13%; }
     th:nth-child(6) { width: 9%; }
     tr:last-child td { border-bottom: 0; }
-    td button { min-height: 32px; padding: 3px 9px; }
+    td button { min-height: 32px; padding: 3px 9px; white-space: nowrap; }
     .status { font-weight: 700; white-space: nowrap; }
     [lang="ru"] .status { white-space: normal; }
     .status[data-status="有冲突"] { color: var(--amber); }
@@ -95,6 +96,9 @@
       .counts > div { padding-inline: 8px; }
       table { min-width: 640px; }
     }
+    [lang="ru"] table { min-width: 820px; }
+    [lang="ru"] th:nth-child(4) { width: 17%; }
+    [lang="ru"] th:nth-child(6) { width: 11%; }
   </style>
 </head>
 <body>
