@@ -16,6 +16,7 @@
 
 - [周报流水异常核对](field-kits/weekly-ledger-audit/) 提供合成 TSV、Python 核对和 Dify 导入候选。
 - [CSV 金额导入前核对原值](field-kits/csv-amount-review.zh-CN.md) 逐行区分有效金额、缺值和需要回查的格式。
+- [CSV 金额复核台](https://claudeu.com/tools/csv-review/) 可以在浏览器粘贴或读取 UTF-8 CSV/TSV 并导出逐行复核结果。
 
 ## 开始
 
