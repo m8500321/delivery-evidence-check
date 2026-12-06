@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在两份合成 CSV 中定位论文表格的分母变化。附题录清单、原则、可运行 Python 核对脚本和组会交接格式。">
+  <link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/field-kits/manuscript-table-review/">
+  <title>同一张论文表，初稿 75%，返修怎么成了 60%</title>
+  <style>
+    :root { color-scheme:light; --ink:#213a37; --paper:#f6f4e9; --line:#c6d0c2; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.68 "Microsoft YaHei","PingFang SC",sans-serif; }
+    main { width:min(46rem,calc(100% - 2rem)); margin:2rem auto 4rem; }
+    a { color:#075648; text-underline-offset:.22em; }
+    h1,h2 { font-family:"Songti SC","SimSun",serif; line-height:1.22; }
+    h1 { margin:1.1rem 0 .65rem; font-size:clamp(2.1rem,7.2vw,3.65rem); }
+    h2 { margin:0 0 .7rem; font-size:1.5rem; }
+    p { margin:.5rem 0 .9rem; }
+    header { padding:0 0 1.05rem; border-bottom:2px solid #174c42; }
+    section { padding:1.15rem 0; border-bottom:1px solid var(--line); }
+    .links { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; padding:0; list-style:none; }
+    ol { padding-left:1.4rem; }
+    li { margin:.35rem 0; }
+    details { padding:.8rem 1rem; margin-top:.85rem; background:#e7eadc; }
+    summary { cursor:pointer; width:fit-content; font-weight:700; }
+    code { overflow-wrap:anywhere; }
+    :focus-visible { outline:3px solid #a35325; outline-offset:3px; }
+    footer { padding-top:1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="返回"><a href="../../">交付核对台</a></nav>
+      <h1>同一张论文表，初稿 75%，返修怎么成了 60%</h1>
+      <p>离组会还有十分钟。用两份合成数据找出哪一行改变了「表 1 通过率」，并交回别人能重算的依据。</p>
+    </header>
+    <section aria-labelledby="materials">
+      <h2 id="materials">下载一份交接目录</h2>
+      <ul class="links">
+        <li><a href="manuscript-table-review.zip" download>下载完整 ZIP</a></li>
+        <li><a href="source-registry.csv" download>题录清单</a></li>
+        <li><a href="cohort-v1.csv" download>初稿 CSV</a></li>
+        <li><a href="cohort-v2.csv" download>返修 CSV</a></li>
+        <li><a href="replay_table.py" download>复算脚本</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="steps">
+      <h2 id="steps">核对这一格</h2>
+      <ol>
+        <li>在题录清单找到两版数据快照和统计规则，确认分母只计已纳入的样本。</li>
+        <li>核对同一 ID 的 <code>included</code> 与 <code>passed</code>。记录两版的分子、分母和变动行。</li>
+        <li>运行 <code>python replay_table.py</code> 复算。若使用 Jupyter，在与样例相同的目录运行 <code>%run replay_table.py</code>。</li>
+        <li>交接时，给出稿次、表名、公式、数据文件、题录号和变动的 ID。</li>
+      </ol>
+      <details>
+        <summary>查看 75% 和 60% 的原始依据</summary>
+        <p>初稿 3/4 为 <strong>75.0%</strong>，返修 3/5 为 <strong>60.0%</strong>。两份文件记录的五个 ID 相同，返修把未通过的 <strong>P05</strong> 纳入。数据来源为 REF-01，计算规则见 REF-02。</p>
+        <p>若实际交接材料缺纳入条件或原始改动记录，可把该格标记为待核，并请分析负责人补证。</p>
+      </details>
+    </section>
+    <footer>
+      <p><a href="../research-reproduction-handoff/">继续核对三种子实验和补跑范围</a></p>
+      <p>材料由 CChello 团队制作，题录和记录均为合成。<a href="https://www.zotero.org/support/adding_items_to_zotero">Zotero 题录参考</a></p>
+    </footer>
+  </main>
+</body>
+</html>

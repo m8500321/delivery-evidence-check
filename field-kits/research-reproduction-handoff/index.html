@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用五条合成跑分核查组会草稿中的三种子平均结果，区分阈值冲突和缺失运行，下载可复算的 TSV 与 Python 脚本。">
+  <link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/field-kits/research-reproduction-handoff/">
+  <title>科研实验复现交接 · 核对三种子结果</title>
+  <style>
+    :root { color-scheme: light; --ink:#213a37; --paper:#f6f4e9; --line:#c6d0c2; --dark:#174c42; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.68 "Microsoft YaHei","PingFang SC",sans-serif; }
+    main { width:min(53rem,calc(100% - 2rem)); margin:2rem auto 4rem; }
+    a { color:#075648; text-underline-offset:.22em; }
+    h1,h2 { font-family:"Songti SC","SimSun",serif; line-height:1.22; }
+    h1 { margin:1.1rem 0 .65rem; font-size:clamp(2.15rem,7.5vw,4.1rem); }
+    h2 { margin:0 0 .65rem; font-size:1.5rem; }
+    p { margin:.5rem 0 .9rem; }
+    header { padding:0 0 1.05rem; border-bottom:2px solid var(--dark); }
+    blockquote { border-left:.25rem solid var(--dark); padding:.65rem 1rem; margin:1rem 0; background:#eceee1; }
+    section { padding:1.15rem 0; border-bottom:1px solid var(--line); }
+    .links { display:flex; flex-wrap:wrap; gap:.5rem 1rem; padding:0; list-style:none; }
+    .table { overflow:auto; border:1px solid var(--line); background:#fffffa; }
+    table { width:100%; min-width:30rem; border-collapse:collapse; }
+    th,td { padding:.4rem .65rem; text-align:left; white-space:nowrap; border-bottom:1px solid var(--line); }
+    th { background:#e7eadc; }
+    tr:last-child td { border-bottom:0; }
+    td:where(:nth-child(2),:nth-child(4),:nth-child(5)) { font-variant-numeric:tabular-nums; }
+    details { padding:.8rem 1rem; margin-top:.85rem; background:#e7eadc; }
+    summary { cursor:pointer; width:fit-content; font-weight:700; }
+    code { overflow-wrap:anywhere; }
+    label,select { display:block; }
+    select,button { font:inherit; border:1px solid var(--dark); border-radius:.25rem; min-height:2.7rem; padding:.35rem .6rem; }
+    button { background:var(--dark); color:#fff; cursor:pointer; }
+    .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:.7rem; margin-bottom:.8rem; }
+    label select { width:100%; margin-top:.3rem; background:#fffffa; color:var(--ink); }
+    :focus-visible { outline:3px solid #a35325; outline-offset:3px; }
+    #result:empty { margin:0; }
+    footer { padding-top:1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="返回"><a href="../../">交付核对台</a></nav>
+      <h1>科研实验复现交接</h1>
+      <p>五条合成跑分、三个随机种子。先判断哪些能配对，再写下同事可以执行的补跑条件。</p>
+      <blockquote>组会草稿写道「新方法 B 在三种子上使 macro-F1 平均提高 0.04」。作者把现有两条 B 和三条 A 分别求均值，再相减。</blockquote>
+    </header>
+    <section aria-labelledby="evidence">
+      <h2 id="evidence">原始跑分和约定</h2>
+      <p>A 和 B 统一使用 <code>B42-v2</code>、<code>dev</code>、阈值 <strong>0.50</strong>、<code>macro-F1</code>。每个种子要有一对符合配置的完成记录。</p>
+      <div class="table" role="region" tabindex="0" aria-label="可水平滚动的合成跑分">
+        <table>
+          <thead><tr><th scope="col">来源</th><th scope="col">种子</th><th scope="col">方法</th><th scope="col">阈值</th><th scope="col">macro-F1</th></tr></thead>
+          <tbody>
+            <tr><td>R01</td><td>11</td><td>A</td><td>0.50</td><td>0.74</td></tr>
+            <tr><td>R02</td><td>11</td><td>B</td><td>0.50</td><td>0.76</td></tr>
+            <tr><td>R03</td><td>23</td><td>A</td><td>0.50</td><td>0.75</td></tr>
+            <tr><td>R04</td><td>23</td><td>B</td><td>0.55</td><td>0.80</td></tr>
+            <tr><td>R05</td><td>37</td><td>A</td><td>0.50</td><td>0.73</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="links">
+        <li><a href="inputs/runs.tsv" download>下载原始 TSV</a></li>
+        <li><a href="inputs/method.md">复现规则 M01–M03</a></li>
+        <li><a href="inputs/review-note.md">组会草稿 N01–N02</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="review">
+      <h2 id="review">判断三组记录</h2>
+      <form id="exercise">
+        <div class="choices">
+          <label>种子 11<select name="seed11" required><option value="">选择判断</option><option value="paired">可配对</option><option value="conflict">配置冲突</option><option value="missing">缺记录</option></select></label>
+          <label>种子 23<select name="seed23" required><option value="">选择判断</option><option value="paired">可配对</option><option value="conflict">配置冲突</option><option value="missing">缺记录</option></select></label>
+          <label>种子 37<select name="seed37" required><option value="">选择判断</option><option value="paired">可配对</option><option value="conflict">配置冲突</option><option value="missing">缺记录</option></select></label>
+        </div>
+        <button type="submit">核对选择</button>
+        <p id="result" aria-live="polite"></p>
+      </form>
+      <details>
+        <summary>查看组会表述和补跑条件</summary>
+        <p><strong>种子 11 的差值为 +0.02。</strong> A 为 0.74，B 为 0.76。种子 23 的 B 使用阈值 0.55，种子 37 只有 A。两组都要用约定配置补跑 B，三种子平均值才能计算。</p>
+        <p><a href="ledger.tsv" download>下载五行交接表</a> · <a href="answer.md">参考答案与评分</a></p>
+      </details>
+    </section>
+    <section aria-labelledby="repeat">
+      <h2 id="repeat">本地复算</h2>
+      <ul class="links">
+        <li><a href="research-reproduction-handoff.zip" download>下载原始题包</a></li>
+        <li><a href="recheck_runs.py" download>下载 Python 核对脚本</a></li>
+      </ul>
+      <p>将脚本与原始表放在同一目录，执行 <code>python recheck_runs.py runs.tsv</code>。结果逐条列出来源编号、配置冲突、缺失记录和可比差值。</p>
+    </section>
+    <footer>
+      <p><a href="../manuscript-table-review/">下一道练习 · 核对初稿与返修的数据分母</a></p>
+      <p>练习由 CChello 团队制作。课堂和组会可以直接使用合成原件。<a href="https://claudeu.com/guides/choose-claude-workspace/?from=research-reproduction-pages">查看不同工作方式处理本地材料的区别</a></p>
+    </footer>
+  </main>
+  <script>
+    const exercise = document.querySelector('#exercise');
+    const expected = { seed11: 'paired', seed23: 'conflict', seed37: 'missing' };
+    const result = document.querySelector('#result');
+    exercise.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const answers = new FormData(exercise);
+      const pending = Object.keys(expected).filter(key => answers.get(key) !== expected[key]);
+      result.textContent = pending.length
+        ? '请再核对种子 ' + pending.map(key => key.slice(4)).join('、') + ' 的记录。'
+        : '三个判断均正确。种子 11 的差值为 +0.02，三种子平均值待补跑后计算。';
+    });
+    exercise.addEventListener('change', () => { result.textContent = ''; });
+  </script>
+</body>
+</html>
