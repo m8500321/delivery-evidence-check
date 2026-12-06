@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="先按原始紀錄逐項核對。完成後，把參考 TSV 匯入核對台，核查出處、狀態及下一步。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+  <title>香港網店聖誕促銷上架前的 15 分鐘驗收</title>
+  <style>
+    :root { background: #f5f3ea; color: #1b2520; font: 16px/1.65 'Microsoft JhengHei', Georgia, serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #175341; color: #fffdf6; border-top: 7px solid #ceac68; padding-block: clamp(24px,5vw,50px); }
+    main, .wrap { width: min(810px, calc(100% - 38px)); margin: auto; }
+    h1 { max-width: 21ch; font-size: clamp(2rem,5vw,3.4rem); line-height: 1.17; margin: 0 0 18px; }
+    h2 { margin: 1.6em 0 .4em; line-height: 1.25; font-size: 1.45rem; }
+    header p { max-width: 68ch; margin: 0 0 15px; }
+    nav { display: flex; gap: 10px 18px; flex-wrap: wrap; }
+    a { color: #175341; text-underline-offset: .2em; }
+    nav a { color: #fff0b5; }
+    main { padding-block: 10px 32px; }
+    li { margin-block: .28em; }
+    details { background: #fffdf6; border: 1px solid #b8c1b3; padding: 12px 16px; margin-top: 24px; }
+    summary { cursor: pointer; color: #175341; font-weight: 700; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 480px; }
+    td, th { text-align: left; vertical-align: top; border-bottom: 1px solid #c6cbbc; padding: 8px; }
+    :focus-visible { outline: 3px solid #2858a4; outline-offset: 3px; }
+    footer { border-top: 1px solid #c6cbbc; margin-top: 25px; padding-top: 10px; color: #5e665d; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>香港網店聖誕促銷上架前的 15 分鐘驗收</h1>
+    <p>先按原始紀錄逐項核對。完成後，把參考 TSV 匯入核對台，核查出處、狀態及下一步。</p>
+    <nav>
+      <a href="../../?lang=zh-HK" target="_blank" rel="noopener">開啟交付核對台</a>
+      <a href="ledger.tsv" download>下載參考 TSV</a>
+      <a href="practice.zip" download>下載離線練習包</a>
+    </nav>
+  </div></header>
+  <main>
+    <p>荃灣一間三人家品網店請觀塘的網店營運工作室更新送貨設定、提貨點同售後回覆。工作室準備把一份交付摘要交俾店主。你負責對返合約、測試紀錄同電郵，決定邊啲可以交、邊啲要改、邊啲要等證據。</p>
+<p>本練習的商戶、工作室、檔案內容同金額均為合成。價格、退換安排和派送範圍只適用於案例內的虛構網店。</p>
+<h2>點樣做</h2>
+<ol><li>用 3 分鐘讀交付摘要和來源摘錄。</li><li>用 9 分鐘逐條填「已核對」、「有衝突」或「缺證據」。寫低指向邊一行的證據同下一步。</li><li>用 3 分鐘決定今次可以簽收邊一部分，再用 <a href="ledger.tsv" download>核對表</a> 和下面的參考答案驗算。想先自己做，可以等填完先開表。</li></ol>
+<h2>等緊交俾店主的摘要</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">編號</th><th scope="col">草稿寫法</th></tr></thead><tbody><tr><td>HK-01</td><td>香港本地指定地區送貨費 HK$28。</td></tr><tr><td>HK-02</td><td>測試購物車原價 HK$350，折扣 HK$45，已達 HK$320 免運門檻。</td></tr><tr><td>HK-03</td><td>觀塘工作室和黃竹坑門市兩個自取點已在測試環境驗證。</td></tr><tr><td>HK-04</td><td>顧客簽收後 14 日內，可在網店自助申請退貨。</td></tr><tr><td>HK-05</td><td>澳門送貨已啟用，下單後可按本地時效派送。</td></tr><tr><td>HK-06</td><td>香港 16:00 前付款，訂單一定即日交俾速遞。</td></tr><tr><td>HK-07</td><td>兩位客服同事已完成新版售後回覆再培訓。</td></tr><tr><td>HK-08</td><td>工作室獲批交付服務費合共 HK$4,800，已包括經同意的加項。</td></tr></tbody></table></div>
+<h2>來源摘錄</h2>
+<p>以下行號係練習專用，方便在核對表逐項回查。日期同時間採香港時間。</p>
+<h3>A · 店主簽署的促銷設定（11 月 26 日）</h3>
+<ul><li>A01｜香港本地指定地區標準送貨費 HK$28。離島和偏遠地址個別報價。範圍只適用於香港地址。</li><li>A02｜免運門檻 HK$320。按商品優惠後小計計算，運費不計入小計。</li><li>A03｜觀塘工作室、黃竹坑門市提供自取。這兩個點先在測試環境驗收，正式上架由店主批准。</li><li>A04｜顧客簽收後 7 日內以電郵聯絡客服，須提供訂單編號。是否接受退貨由客服按條款覆核。未開放網店自助退貨。</li></ul>
+<h3>B · 工作室測試紀錄（11 月 27 日）</h3>
+<ul><li>B01｜測試單 T-018：指定地區荃灣送貨地址。商品原價 HK$350，折扣 HK$45，商品小計 HK$305，運費 HK$28，總額 HK$333。</li><li>B02｜測試單 T-019、T-020：分別選觀塘工作室和黃竹坑門市。兩單都可完成測試結帳，確認頁顯示對應門市地址。</li><li>B03｜測試單 T-021：澳門地址結帳顯示「暫未支援此送貨地區」。此區的運費設定仍處於停用狀態。</li></ul>
+<h3>C · 店主及工作室往來電郵（11 月 28 日）</h3>
+<ul><li>C01｜店主電郵：「下輪先考慮澳門。等速遞交齊服務範圍同報價，再做地址測試。」</li><li>C02｜營運同事電郵：「已向速遞查詢付款截單時間，等書面確認。」手頭檔案只有查詢電郵，沒有速遞回覆。</li><li>C03｜培訓日程顯示兩位同事獲邀出席 12 月 1 日再培訓。檔案只有日曆邀請，沒有出席紀錄或簽收。</li><li>C04｜店主在電郵批准一次性加項 HK$600，用於修訂繁中及英文售後回覆。原報價已簽署，金額 HK$4,200。</li></ul>
+    <details><summary>展開人工核對答案</summary><ul><li><strong>已核對 HK-01、HK-03、HK-08。</strong> 指定地區運費 HK$28。兩個自取點只可以記作測試通過。已批服務費是 HK$4,200 + HK$600 = HK$4,800，可以列作獲批金額。</li><li><strong>有衝突 HK-02、HK-04、HK-05。</strong> 折後小計是 HK$305，差 HK$15 先達免運門檻。運費 HK$28 仍要收。退貨須在簽收後 7 日內電郵聯絡。澳門送貨未啟用。</li><li><strong>缺證據 HK-06、HK-07。</strong> 要有速遞書面確認，先可以公布截單時間。培訓邀請只證明已安排，等出席紀錄同培訓負責人的驗收。</li><li><strong>本次簽收建議。</strong> 可把三項已核對內容交俾店主。修訂三條有衝突的草稿，未有證據的兩條待補。正式上架仍待店主批准。</li></ul></details>
+    <footer>由 CChello 整理。全部紀錄均為合成練習。</footer>
+  </main>
+</body>
+</html>

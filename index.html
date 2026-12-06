@@ -71,6 +71,7 @@
     tr:last-child td { border-bottom: 0; }
     td button { min-height: 32px; padding: 3px 9px; }
     .status { font-weight: 700; white-space: nowrap; }
+    [lang="ru"] .status { white-space: normal; }
     .status[data-status="有冲突"] { color: var(--amber); }
     .status[data-status="已核对"] { color: var(--green); }
     .status[data-status="缺证据"] { color: var(--muted); }
@@ -101,7 +102,7 @@
     <div class="page">
       <div class="masthead-title">
         <h1 data-en="Delivery Evidence Check">交付核对台</h1>
-        <div><a href="downloads/delivery-review-cn.zip" download data-en="Download Chinese practice kits">下载练习包</a> · <a href="?lang=en" id="language" lang="en">English</a></div>
+        <div><a href="downloads/delivery-review-cn.zip" download data-en="Download Chinese practice kits">下载练习包</a> <span aria-hidden="true">·</span> <a href="?lang=en" id="language" lang="en">English</a></div>
       </div>
       <p data-en="Trace each claim to its source, flag conflicts and gaps, and hand off the review.">给每项说法标出处，留出冲突和待确认项，再交给同事复核。</p>
     </div>
@@ -192,9 +193,74 @@
       ['Weight limit', 'Hold the 8 kg claim pending test evidence', 'Supplier draft S02 / Approval O02', '缺证据', 'Request a test report and resubmit for approval'],
     ];
 
+    const regionalCopy = {
+      'zh-HK': {
+        'Delivery Evidence Check': '交付核對台',
+        'Download Chinese practice kits': '下載繁中練習包',
+        'Trace each claim to its source, flag conflicts and gaps, and hand off the review.': '逐項標明交付內容的出處，記低有出入及欠證明的地方，方便同事覆核。',
+        'Add an item': '新增核對項目', 'Import TSV': '匯入 TSV', 'View example': '睇示例', 'Export all as TSV': '匯出全部 TSV',
+        'Import a review sheet': '匯入核對表', 'Select a file or paste UTF-8 TSV with headers. Loading replaces the current table.': '選擇檔案或貼上有欄名的 UTF-8 TSV，載入後會取代現有核對表。',
+        'Choose a TSV file': '選擇 TSV 檔案', 'TSV content': 'TSV 內容', 'Load and replace current table': '載入並取代現有核對表', 'Back to table': '返回核對表',
+        'Item': '核對項目', 'Proposed claim': '擬交付內容', 'Source reference': '出處', 'Review status': '核對狀態', 'Next action': '下一步',
+        'Save item': '儲存項目', 'Cancel': '取消', 'Delete this item': '刪除此項目', 'Review sheet': '核對表',
+        'Checked': '已核對', 'Conflict': '有出入', 'Missing evidence': '欠證明', 'Search items': '搜尋項目', 'Status': '狀態', 'All statuses': '所有狀態',
+        'Edit': '編輯', 'Edit ': '編輯', 'Edit item': '編輯項目', 'No matching items.': '沒有符合的項目。',
+        'Add an item, import a table, or open the example to get started.': '新增項目、匯入核對表，或先看看示例。',
+        'Editing and export run in this page. Export anything you want to keep before closing or reloading.': '編輯及匯出均在此頁處理。關閉或重新載入前，請先匯出要保留的資料。',
+        'Made by CChello': '由 CChello 製作', 'Report a tool issue': '回報工具問題', '. Please leave real client materials out of reports.': '，請勿附上真實客戶資料。',
+        'Enter an item and a proposed claim.': '請填寫核對項目及擬交付內容。', 'Use Checked, Conflict, or Missing evidence.': 'TSV 狀態請填 Checked、Conflict 或 Missing evidence。',
+        'Checked items require a source reference.': '已核對的項目需要填寫出處。', 'Fields cannot contain tabs.': '欄位不可包含 Tab 字元。',
+        'Expected these headers in order: {headers}.': '欄名須依次為 {headers}。', 'Expected exactly five columns.': '每行須有五欄。', 'Line {line}: ': '第 {line} 行：',
+        'The table has no review items.': '核對表內未有項目。', '{visible} of {total} items': '顯示 {visible} / {total} 項',
+        'Exported {count} items.': '已匯出 {count} 項。', 'Loaded {count} items.': '已載入 {count} 項。',
+        'Could not read the file. Use a UTF-8 TSV file.': '無法讀取檔案，請用 UTF-8 編碼的 TSV。', 'Item saved.': '已儲存項目。', 'Item deleted.': '已刪除項目。',
+        'Review table, scroll horizontally': '核對表，可左右捲動', 'Counts for the full table': '整份核對表的項目數目', 'Actions': '操作',
+        starterRows: [
+          ['當批商品尺寸', 'TR-01 闊 32 cm、深 18 cm', '營運確認單 O01', '已核对', '同步更新中英文商品頁'],
+          ['舊版尺寸', '供應商舊稿寫 34 cm，與確認單有出入', '供應商舊稿 S01／營運確認單 O01', '有冲突', '改用確認尺寸後再覆核'],
+          ['承重上限', '未有測試報告，暫不上架 8 kg 說法', '供應商舊稿 S02／營運確認單 O02', '缺证据', '先取得報告及審批'],
+        ],
+      },
+      ru: {
+        'Delivery Evidence Check': 'Проверка перед сдачей',
+        'Download Chinese practice kits': 'Скачать практикум',
+        'Trace each claim to its source, flag conflicts and gaps, and hand off the review.': 'Сверьте выводы с источниками, отметьте расхождения и передайте таблицу на проверку.',
+        'Add an item': 'Добавить строку', 'Import TSV': 'Импорт TSV', 'View example': 'Открыть пример', 'Export all as TSV': 'Скачать таблицу TSV',
+        'Import a review sheet': 'Импорт таблицы', 'Select a file or paste UTF-8 TSV with headers. Loading replaces the current table.': 'Выберите файл или вставьте TSV с заголовками в кодировке UTF-8. Импорт заменит текущую таблицу.',
+        'Choose a TSV file': 'Выбрать файл TSV', 'TSV content': 'Содержимое TSV', 'Load and replace current table': 'Загрузить и заменить таблицу', 'Back to table': 'Вернуться к таблице',
+        'Item': 'Пункт', 'Proposed claim': 'Что будет в отчёте', 'Source reference': 'Источник', 'Review status': 'Статус проверки', 'Next action': 'Что делать дальше',
+        'Save item': 'Сохранить строку', 'Cancel': 'Отмена', 'Delete this item': 'Удалить строку', 'Review sheet': 'Таблица проверки',
+        'Checked': 'Сверено', 'Conflict': 'Расхождение', 'Missing evidence': 'Нет подтверждения', 'Search items': 'Поиск по таблице', 'Status': 'Статус', 'All statuses': 'Все статусы',
+        'Edit': 'Правка', 'Edit ': 'Редактировать: ', 'Edit item': 'Редактировать строку', 'No matching items.': 'По этому запросу ничего не найдено.',
+        'Add an item, import a table, or open the example to get started.': 'Добавьте строку, импортируйте таблицу или откройте пример.',
+        'Editing and export run in this page. Export anything you want to keep before closing or reloading.': 'Таблица обрабатывается в браузере. Сохраните TSV перед закрытием или перезагрузкой страницы.',
+        'Made by CChello': 'Сделано в CChello', 'Report a tool issue': 'Сообщить о проблеме', '. Please leave real client materials out of reports.': '. Не прикладывайте материалы реальных клиентов.',
+        'Enter an item and a proposed claim.': 'Укажите пункт и формулировку для отчёта.', 'Use Checked, Conflict, or Missing evidence.': 'В TSV допустимы статусы Checked, Conflict и Missing evidence.',
+        'Checked items require a source reference.': 'Для статуса «Сверено» укажите источник.', 'Fields cannot contain tabs.': 'В полях нельзя использовать символ табуляции.',
+        'Expected these headers in order: {headers}.': 'Нужны заголовки в таком порядке: {headers}.', 'Expected exactly five columns.': 'В каждой строке должно быть ровно пять столбцов.', 'Line {line}: ': 'Строка {line}: ',
+        'The table has no review items.': 'В таблице пока нет строк.', '{visible} of {total} items': '{visible} из {total}',
+        'Exported {count} items.': 'Строк сохранено: {count}.', 'Loaded {count} items.': 'Строк загружено: {count}.',
+        'Could not read the file. Use a UTF-8 TSV file.': 'Файл не удалось прочитать. Выберите TSV в кодировке UTF-8.', 'Item saved.': 'Строка сохранена.', 'Item deleted.': 'Строка удалена.',
+        'Review table, scroll horizontally': 'Таблица проверки с горизонтальной прокруткой', 'Counts for the full table': 'Количество строк по статусам во всей таблице', 'Actions': 'Действия',
+        starterRows: [
+          ['Размеры текущей партии', 'Ширина TR-01 — 32 см, глубина — 18 см', 'Согласование O01', '已核对', 'Обновить размеры в обеих версиях карточки'],
+          ['Ширина в старом черновике', 'Старые 34 см расходятся с согласованными размерами', 'Черновик S01 / согласование O01', '有冲突', 'Заменить старые данные и перепроверить'],
+          ['Допустимая нагрузка', '8 кг пока не указывать в карточке', 'Черновик S02 / согласование O02', '缺证据', 'Запросить протокол испытаний и согласовать'],
+        ],
+      },
+    };
+
+    const requestedLocale = new URLSearchParams(location.search).get('lang');
+    const locale = ['en', 'zh-HK', 'ru'].includes(requestedLocale) ? requestedLocale : 'zh-CN';
+    const englishTsv = locale !== 'zh-CN';
+    const local = phrase => regionalCopy[locale]?.[phrase] ?? phrase;
+    function translate(zh, en, replacements = {}) {
+      let phrase = englishTsv ? local(en) : zh;
+      for (const [key, value] of Object.entries(replacements)) phrase = phrase.replaceAll('{' + key + '}', () => String(value));
+      return phrase;
+    }
+
     const find = id => document.getElementById(id);
-    const english = new URLSearchParams(location.search).get('lang') === 'en';
-    const translate = (zh, en) => english ? en : zh;
     const editor = find('editor');
     const importPanel = find('import-panel');
     const importError = find('import-error');
@@ -228,7 +294,7 @@
       const lines = value.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/);
       const header = lines.shift().trim();
       if (header !== columns.join('\t') && header !== englishColumns.join('\t')) {
-        throw new Error(translate('表头需要依次为：' + columns.join('、') + '。', 'Expected these headers in order: ' + englishColumns.join(', ') + '.'));
+        throw new Error(translate('表头需要依次为：' + columns.join('、') + '。', 'Expected these headers in order: {headers}.', {headers: englishColumns.join(', ')}));
       }
       const parsed = [];
       lines.forEach((line, index) => {
@@ -241,7 +307,7 @@
           }
           validate(values);
         } catch (error) {
-          throw new Error(translate('第 ' + (index + 2) + ' 行：', 'Line ' + (index + 2) + ': ') + error.message);
+          throw new Error(translate('第 {line} 行：', 'Line {line}: ', {line: index + 2}) + error.message);
         }
         parsed.push(values);
       });
@@ -260,7 +326,7 @@
         const status = values[3];
         counts.set(status, counts.get(status) + 1);
         if (filter && filter !== status) return;
-        const content = english ? values.with(3, englishStatuses.get(status)) : values;
+        const content = englishTsv ? values.with(3, local(englishStatuses.get(status))) : values;
         if (query && !content.some(value => value.toLocaleLowerCase().includes(query))) return;
 
         const row = document.createElement('tr');
@@ -290,7 +356,7 @@
         cell.textContent = rows.length ? translate('没有匹配项。', 'No matching items.') : translate('还没有核对项。可以新增一项、导入表格或查看示例。', 'Add an item, import a table, or open the example to get started.');
       }
       counts.forEach((count, status) => { find(statusCounters.get(status)).textContent = String(count); });
-      find('visible-count').textContent = translate('显示 ' + visibleCount + ' / ' + rows.length + ' 项', visibleCount + ' of ' + rows.length + ' items');
+      find('visible-count').textContent = translate('显示 {visible} / {total} 项', '{visible} of {total} items', {visible: visibleCount, total: rows.length});
       find('export').disabled = !rows.length;
     }
 
@@ -329,8 +395,8 @@
     }
 
     function serializeRows(values) {
-      const localized = english ? values.map(row => row.with(3, englishStatuses.get(row[3]))) : values;
-      return [english ? englishColumns : columns, ...localized].map(line => line.join('\t')).join('\n');
+      const localized = englishTsv ? values.map(row => row.with(3, englishStatuses.get(row[3]))) : values;
+      return [englishTsv ? englishColumns : columns, ...localized].map(line => line.join('\t')).join('\n');
     }
 
     function downloadTsv() {
@@ -342,12 +408,12 @@
       link.download = 'delivery-evidence.tsv';
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showMessage(translate('已导出 ' + rows.length + ' 项。', 'Exported ' + rows.length + ' items.'));
+      showMessage(translate('已导出 {count} 项。', 'Exported {count} items.', {count: rows.length}));
     }
 
     find('add').addEventListener('click', event => openEditor(null, event.currentTarget));
     find('import').addEventListener('click', () => openImport());
-    find('sample').addEventListener('click', () => openImport(serializeRows(english ? englishStarterRows : starterRows)));
+    find('sample').addEventListener('click', () => openImport(serializeRows(regionalCopy[locale]?.starterRows ?? (englishTsv ? englishStarterRows : starterRows))));
     find('export').addEventListener('click', downloadTsv);
     find('filter').addEventListener('change', render);
     find('search').addEventListener('input', render);
@@ -389,7 +455,7 @@
       dismissImport();
       render();
       find('import').focus();
-      showMessage(translate('已载入 ' + rows.length + ' 项。', 'Loaded ' + rows.length + ' items.'));
+      showMessage(translate('已载入 {count} 项。', 'Loaded {count} items.', {count: rows.length}));
     });
 
     editor.addEventListener('submit', event => {
@@ -415,17 +481,23 @@
       showMessage(translate('已删除核对项。', 'Item deleted.'));
     });
 
-    if (english) {
-      document.documentElement.lang = 'en';
-      document.title = 'Delivery Evidence Check';
-      document.querySelectorAll('[data-en]').forEach(node => { node.textContent = node.dataset.en; });
+    if (englishTsv) {
+      document.documentElement.lang = locale;
+      document.title = local('Delivery Evidence Check');
+      document.querySelectorAll('[data-en]').forEach(node => { node.textContent = local(node.dataset.en); });
+      document.querySelector('.table-wrap').setAttribute('aria-label', local('Review table, scroll horizontally'));
+      document.querySelector('.counts').setAttribute('aria-label', local('Counts for the full table'));
+      document.querySelector('section').setAttribute('aria-label', local('Actions'));
+    }
+    if (locale === 'en') {
       const language = find('language');
       language.href = '?lang=zh';
       language.lang = 'zh-CN';
       language.textContent = '简体中文';
-      document.querySelector('.table-wrap').setAttribute('aria-label', 'Review table, scroll horizontally');
-      document.querySelector('.counts').setAttribute('aria-label', 'Counts for the full table');
-      document.querySelector('section').setAttribute('aria-label', 'Actions');
+    }
+    if (regionalCopy[locale] && location.protocol !== 'file:') {
+      const region = locale === 'zh-HK' ? 'hk' : 'ru';
+      document.querySelector('.masthead a[download]').href = 'regions/' + region + '/practice.zip';
     }
     render();
   </script>

@@ -6,6 +6,8 @@
 
 [下载中文离线练习包](https://m8500321.github.io/delivery-evidence-check/downloads/delivery-review-cn.zip)。解压后打开 `start.html`，可离线阅读四份练习，并用随附核对台复做。
 
+[香港繁中練習與工具](https://m8500321.github.io/delivery-evidence-check/regions/hk/) · [Практикум и инструмент на русском](https://m8500321.github.io/delivery-evidence-check/regions/ru/)
+
 ## 开始
 
 1. 点击「查看示例」并载入，看看一条已核对记录、一条冲突和一条证据缺口长什么样。
