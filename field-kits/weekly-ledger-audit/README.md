@@ -29,3 +29,7 @@ DSL 文件是 YAML 1.2 的 JSON 子集写法。导入前可先查看节点和内
 本地用 Python 3.12.10 验证三条 CLI 输出和三条 DSL 内嵌代码的结果与预期逐项相同，并核对节点连接和变量映射。补测了打乱顺序、UTF-8 BOM、退款单号不符、退款超额、原实付 ID 留空、金额超过两位和漏掉行尾 Tab。当前 Docker Desktop Linux 引擎不可连接，没有 Dify 原生导入或运行记录。持有工作区权限的读者可按 [Dify 应用导入指引](https://docs.dify.ai/en/cloud/use-dify/workspace/export-import-apps) 上传候选文件，先用三份样本观察输出，再决定是否采用。
 
 Dify 的输入与返回值约定、Output 映射、版本号见 [Code 节点](https://docs.dify.ai/en/cloud/use-dify/nodes/code)、[Output 节点](https://docs.dify.ai/en/cloud/use-dify/nodes/output)和 [DSL 版本常量](https://github.com/langgenius/dify/blob/main/api/constants/dsl_version.py)。
+
+## NocoBase V2 JavaScript 复验
+
+可用相同的三份合成样例复做。已保留 QuickJS 实跑结果和节点设置步骤。[查看 NocoBase V2 节点代码与复验](nocobase-v2/README.md)。

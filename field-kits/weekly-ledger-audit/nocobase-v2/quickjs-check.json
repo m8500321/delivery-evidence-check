@@ -1,0 +1,30 @@
+{
+  "scope": "independent QuickJS/WASM only; not a NocoBase workflow execution",
+  "engine": "quickjs-emscripten",
+  "engineVersion": "0.32.0",
+  "runtime": "v22.22.3",
+  "testedAtUtc": "2026-12-06T18:22:34.127Z",
+  "matchedFixtures": 3,
+  "edgeAssertions": [
+    "BOM/CRLF and exact large decimals",
+    "over-refund suppresses total",
+    "missing last TSV field rejected"
+  ],
+  "results": {
+    "sample-clean.tsv": {
+      "status": "可核",
+      "net_yuan": "15.10",
+      "detail": "唯一实付 20.00 元，退款 4.90 元，跳过完全重复 1 行。"
+    },
+    "sample-conflict.tsv": {
+      "status": "重复冲突",
+      "net_yuan": "",
+      "detail": "以下流水ID存在不同记录：P200"
+    },
+    "sample-missing-refund.tsv": {
+      "status": "退款缺原支付证据",
+      "net_yuan": "",
+      "detail": "R300（找不到同订单原实付）"
+    }
+  }
+}
