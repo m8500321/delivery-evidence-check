@@ -12,6 +12,11 @@
 
 [做一道两分钟核对题](https://claudeu.com/practice/?utm_source=delivery-evidence-check&utm_medium=owned_tool&utm_campaign=task-starter)。先在浏览器核对周报、扫描件改名或 PPT 指标，再复制合成材料给你使用的工具。
 
+两份可本地复做的表格练习
+
+- [周报流水异常核对](field-kits/weekly-ledger-audit/) 提供合成 TSV、Python 核对和 Dify 导入候选。
+- [CSV 金额导入前核对原值](field-kits/csv-amount-review.zh-CN.md) 逐行区分有效金额、缺值和需要回查的格式。
+
 ## 开始
 
 1. 点击「查看示例」并载入，看看一条已核对记录、一条冲突和一条证据缺口长什么样。

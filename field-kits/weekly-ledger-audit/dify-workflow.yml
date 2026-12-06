@@ -1,0 +1,208 @@
+{
+  "app": {
+    "description": "用合成 TSV 核对周报流水异常",
+    "icon": "🧾",
+    "icon_background": "#E4F1E9",
+    "mode": "workflow",
+    "name": "周报流水异常核对",
+    "use_icon_as_answer_icon": false
+  },
+  "dependencies": [],
+  "kind": "app",
+  "version": "0.7.0",
+  "workflow": {
+    "environment_variables": [],
+    "conversation_variables": [],
+    "features": {
+      "file_upload": {
+        "enabled": false
+      },
+      "retriever_resource": {
+        "enabled": false
+      },
+      "sensitive_word_avoidance": {
+        "enabled": false
+      },
+      "speech_to_text": {
+        "enabled": false
+      },
+      "suggested_questions_after_answer": {
+        "enabled": false
+      },
+      "text_to_speech": {
+        "enabled": false
+      }
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "1733500000000",
+          "type": "custom",
+          "position": {
+            "x": 60,
+            "y": 110
+          },
+          "positionAbsolute": {
+            "x": 60,
+            "y": 110
+          },
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "width": 244,
+          "height": 90,
+          "selected": false,
+          "data": {
+            "selected": false,
+            "desc": "",
+            "type": "start",
+            "title": "粘贴流水",
+            "variables": [
+              {
+                "label": "流水 TSV",
+                "variable": "ledger",
+                "type": "paragraph",
+                "required": true,
+                "max_length": 20000,
+                "options": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "1733500001000",
+          "type": "custom",
+          "position": {
+            "x": 370,
+            "y": 110
+          },
+          "positionAbsolute": {
+            "x": 370,
+            "y": 110
+          },
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "width": 244,
+          "height": 90,
+          "selected": false,
+          "data": {
+            "selected": false,
+            "desc": "",
+            "type": "code",
+            "title": "核对流水",
+            "code_language": "python3",
+            "code": "import csv\nimport re\nfrom io import StringIO\n\nHEADER = [\"流水ID\", \"订单ID\", \"类型\", \"金额\", \"原实付流水ID\"]\nAMOUNT = re.compile(r\"[0-9]+(?:\\.[0-9]{1,2})?\")\n\n\ndef money(cents: int) -> str:\n    yuan, fraction = divmod(cents, 100)\n    return f\"{yuan}.{fraction:02d}\"\n\n\ndef main(ledger: str) -> dict:\n    rows = csv.reader(StringIO(ledger.lstrip(\"\\ufeff\"), newline=\"\"), delimiter=\"\\t\", strict=True)\n    if next(rows, None) != HEADER:\n        raise ValueError(\"表头不匹配，请按样本保留五列。\")\n\n    entries = {}\n    duplicates = 0\n    conflicts = set()\n    for line, row in enumerate(rows, start=2):\n        if not row:\n            continue\n        if len(row) != len(HEADER):\n            raise ValueError(f\"第 {line} 条记录列数有误，请保留最后一列。\")\n        entry_id, order_id, kind, amount, original_id = row\n        if not entry_id or not order_id or kind not in {\"实付\", \"退款\"}:\n            raise ValueError(f\"第 {line} 条记录的流水ID、订单ID或类型有误。\")\n        if (kind == \"实付\" and original_id) or not AMOUNT.fullmatch(amount):\n            raise ValueError(f\"第 {line} 条记录的原实付流水ID或金额格式有误。\")\n        yuan, _, fraction = amount.partition(\".\")\n        cents = int(yuan) * 100 + int(fraction.ljust(2, \"0\"))\n        if cents <= 0:\n            raise ValueError(f\"第 {line} 条记录的金额须大于 0。\")\n        if entry_id in entries:\n            if row == entries[entry_id][0]:\n                duplicates += 1\n            else:\n                conflicts.add(entry_id)\n        else:\n            entries[entry_id] = (row, cents)\n\n    if conflicts:\n        return {\n            \"status\": \"重复冲突\",\n            \"net_yuan\": \"\",\n            \"detail\": \"以下流水ID存在不同记录：\" + \"、\".join(sorted(conflicts)),\n        }\n    if not entries:\n        raise ValueError(\"请至少粘贴一条流水。\")\n\n    gross = 0\n    refunds = 0\n    refunds_by_original = {}\n    missing = []\n    for entry_id, (row, cents) in entries.items():\n        _, order_id, kind, _, original_id = row\n        if kind == \"实付\":\n            gross += cents\n            continue\n        original = entries.get(original_id)\n        if not original or original[0][2] != \"实付\" or original[0][1] != order_id:\n            missing.append(f\"{entry_id}（找不到同订单原实付）\")\n            continue\n        refunds_by_original.setdefault(original_id, []).append((entry_id, cents))\n        refunds += cents\n\n    for original_id, linked_refunds in refunds_by_original.items():\n        if sum(cents for _, cents in linked_refunds) > entries[original_id][1]:\n            refund_ids = \"、\".join(sorted(entry_id for entry_id, _ in linked_refunds))\n            missing.append(f\"{refund_ids}（累计退款超过 {original_id} 的原实付）\")\n\n    if missing:\n        return {\n            \"status\": \"退款缺原支付证据\",\n            \"net_yuan\": \"\",\n            \"detail\": \"；\".join(sorted(missing)),\n        }\n    return {\n        \"status\": \"可核\",\n        \"net_yuan\": money(gross - refunds),\n        \"detail\": f\"唯一实付 {money(gross)} 元，退款 {money(refunds)} 元，跳过完全重复 {duplicates} 行。\",\n    }\n",
+            "variables": [
+              {
+                "variable": "ledger",
+                "value_selector": [
+                  "1733500000000",
+                  "ledger"
+                ]
+              }
+            ],
+            "outputs": {
+              "status": {
+                "type": "string",
+                "children": null
+              },
+              "net_yuan": {
+                "type": "string",
+                "children": null
+              },
+              "detail": {
+                "type": "string",
+                "children": null
+              }
+            }
+          }
+        },
+        {
+          "id": "1733500002000",
+          "type": "custom",
+          "position": {
+            "x": 690,
+            "y": 110
+          },
+          "positionAbsolute": {
+            "x": 690,
+            "y": 110
+          },
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "width": 244,
+          "height": 90,
+          "selected": false,
+          "data": {
+            "selected": false,
+            "desc": "",
+            "type": "end",
+            "title": "核对结果",
+            "outputs": [
+              {
+                "variable": "status",
+                "value_selector": [
+                  "1733500001000",
+                  "status"
+                ],
+                "value_type": "string"
+              },
+              {
+                "variable": "net_yuan",
+                "value_selector": [
+                  "1733500001000",
+                  "net_yuan"
+                ],
+                "value_type": "string"
+              },
+              {
+                "variable": "detail",
+                "value_selector": [
+                  "1733500001000",
+                  "detail"
+                ],
+                "value_type": "string"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1733500000000-source-1733500001000-target",
+          "type": "custom",
+          "source": "1733500000000",
+          "sourceHandle": "source",
+          "target": "1733500001000",
+          "targetHandle": "target",
+          "data": {
+            "sourceType": "start",
+            "targetType": "code",
+            "isInIteration": false,
+            "isInLoop": false
+          },
+          "zIndex": 0
+        },
+        {
+          "id": "1733500001000-source-1733500002000-target",
+          "type": "custom",
+          "source": "1733500001000",
+          "sourceHandle": "source",
+          "target": "1733500002000",
+          "targetHandle": "target",
+          "data": {
+            "sourceType": "code",
+            "targetType": "end",
+            "isInIteration": false,
+            "isInLoop": false
+          },
+          "zIndex": 0
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}
