@@ -1,0 +1,14 @@
+#exercise { border-top:4px solid #345444; }
+#exercise label { display:block; font-weight:700; margin-block:.75rem .28rem; }
+#sql-editor { width:100%; padding:.85rem; border:1px solid #446353; background:#f4f3e8; color:#15291e; font: .91rem/1.55 Consolas,monospace; resize:vertical; }
+#sql-answer { overflow:auto; max-height:24rem; }
+.sql-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:.7rem; }
+.sql-actions button { border:1px solid #27513f; padding:.55rem .9rem; background:#fffdf8; color:#203d2f; font:inherit; cursor:pointer; }
+#sql-run { background:#27513f; color:#fffdf8; font-weight:700; }
+#sql-run:disabled { opacity:.67; cursor:wait; }
+#exercise :is(button,textarea,[tabindex]):focus-visible { outline:2px solid #2a58a0; outline-offset:3px; }
+#sql-status { min-height:1.6em; }
+#sql-result { overflow:auto; max-height:22rem; border:1px solid #adbbb0; }
+#sql-result table { border-collapse:collapse; font-size:.9rem; }
+#sql-result :is(th,td) { text-align:left; padding:.35rem .55rem; border-bottom:1px solid #dbe0d8; white-space:nowrap; }
+#sql-result caption { text-align:left; padding:.38rem .55rem; font-weight:700; }

@@ -23,6 +23,9 @@ summary { color:#194d36; cursor:pointer; font-weight:700; }
 li + li { margin-top:.38rem; }
 footer { margin-top:1rem; border-top:1px solid #adbbb0; padding:.55rem 0; }
 </style>
+<link rel="stylesheet" href="exercise.css">
+<script defer src="exercise-data.js"></script>
+<script defer src="exercise.js"></script>
 </head>
 <body>
 <main>
@@ -36,6 +39,30 @@ footer { margin-top:1rem; border-top:1px solid #adbbb0; padding:.55rem 0; }
 </section>
 <details><summary>Показать разбор</summary>
 <p>В первом случае записей <strong>две против одной</strong>. Во втором случае на обеих сторонах по две записи и итог <strong>9&nbsp;000</strong>, но суммы отдельных операций различаются. Для связи двух конкретных записей нужен общий идентификатор или первичный документ.</p></details>
+<section id="exercise" aria-labelledby="exercise-title">
+  <h2 id="exercise-title">Запустите сверку в браузере</h2>
+  <p>В запросе уже собраны дневные итоги. Замените постоянный статус в последнем <code>SELECT</code> на <code>CASE</code>. Проверьте отсутствующую сторону, сумму, число операций и распределение. Сохраните семь столбцов и верните восемь строк.</p>
+  <details>
+    <summary>Шесть допустимых статусов</summary>
+    <ul>
+      <li><code>receipt_missing</code> — нет прихода. <code>payout_missing</code> — нет расхода.</li>
+      <li><code>total_mismatch</code> — разные итоги. <code>count_mismatch</code> — итоги равны, число записей различается.</li>
+      <li><code>distribution_mismatch</code> — совпали итог и число записей, но суммы отдельных операций различаются.</li>
+      <li><code>amounts_match</code> — совпали итог, число и распределение сумм.</li>
+    </ul>
+  </details>
+  <label for="sql-editor">Запрос SQLite</label>
+  <textarea id="sql-editor" spellcheck="false" maxlength="8192" rows="12"></textarea>
+  <div class="sql-actions">
+    <button type="button" id="sql-run">Выполнить и проверить</button>
+    <button type="button" id="sql-reset">Вернуть шаблон</button>
+  </div>
+  <p id="sql-status" role="status" aria-live="polite">Данные вымышлены. Запрос выполняется только в вашем браузере.</p>
+  <div id="sql-result" tabindex="0" aria-label="Результат запроса" hidden>
+    <table><caption>Строки вашего запроса</caption><thead></thead><tbody></tbody></table>
+  </div>
+  <details><summary>Показать готовый SQL-запрос</summary><pre id="sql-answer"></pre></details>
+</section>
 <section aria-labelledby="download"><h2 id="download">Повторить офлайн</h2>
 <p><a href="sql-reconciliation-practice.zip" download>Скачать задачу, запросы и данные (ZIP)</a></p>
 <p>Распакуйте архив и выполните <code>python replay_sql.py</code> в его папке. Два варианта запроса сверены в SQLite по восьми парам «пункт и день». В архиве есть ожидаемый результат.</p>
