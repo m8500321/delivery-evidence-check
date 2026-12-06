@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сверка прихода и расхода в SQL</title>
+<meta name="description" content="Учебная сверка дневных сумм, количества операций и распределения сумм. Два SQL-запроса и данные для SQLite.">
+<link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/regions/ru/sql-reconciliation/">
+<style>
+:root { background:#f6f3e9; color:#25372d; font:16px/1.6 "Segoe UI",Arial,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { width:min(47rem,calc(100% - 2rem)); margin:1.7rem auto; }
+header { padding:1rem 0; border-block:4px solid #345444; border-bottom-width:1px; margin-top:1rem; }
+h1 { margin:0; font:700 clamp(1.9rem,6vw,3.1rem)/1.16 Georgia,serif; }
+h2 { margin:0 0 .38rem; font-size:1.23rem; }
+p { margin:.58rem 0; }
+a { color:#175843; text-underline-offset:.19em; }
+a:focus-visible,summary:focus-visible { outline:2px solid #2a58a0; outline-offset:3px; }
+section,details { padding:1rem; margin:1rem 0; border:1px solid #adbbb0; background:#fffdf8; }
+code { overflow-wrap:anywhere; }
+summary { color:#194d36; cursor:pointer; font-weight:700; }
+li + li { margin-top:.38rem; }
+footer { margin-top:1rem; border-top:1px solid #adbbb0; padding:.55rem 0; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Другие материалы"><a href="../">Упражнения на русском</a></nav>
+<header><h1>Сверка прихода и расхода в SQL</h1>
+<p>Два дневных итога и число операций совпали. Проверьте, одинаково ли распределены суммы.</p></header>
+<section aria-labelledby="task"><h2 id="task">Задача</h2>
+<p>Для каждой пары «пункт и день» сопоставьте записи из таблиц <code>Income</code> и <code>Outcome</code>. Сначала проверьте наличие обеих сторон, затем общий итог, число операций и частоту каждой суммы.</p>
+<ol><li>Приход 5&nbsp;500 и 5&nbsp;500, расход 11&nbsp;000.</li>
+<li>Приход 6&nbsp;000 и 3&nbsp;000, расход 5&nbsp;000 и 4&nbsp;000.</li></ol>
+</section>
+<details><summary>Показать разбор</summary>
+<p>В первом случае записей <strong>две против одной</strong>. Во втором случае на обеих сторонах по две записи и итог <strong>9&nbsp;000</strong>, но суммы отдельных операций различаются. Для связи двух конкретных записей нужен общий идентификатор или первичный документ.</p></details>
+<section aria-labelledby="download"><h2 id="download">Повторить офлайн</h2>
+<p><a href="sql-reconciliation-practice.zip" download>Скачать задачу, запросы и данные (ZIP)</a></p>
+<p>Распакуйте архив и выполните <code>python replay_sql.py</code> в его папке. Два варианта запроса сверены в SQLite по восьми парам «пункт и день». В архиве есть ожидаемый результат.</p>
+</section>
+<footer><p>Учебные данные и материалы подготовлены командой CChello. Суммы и даты вымышлены.</p></footer>
+</main>
+</body>
+</html>
