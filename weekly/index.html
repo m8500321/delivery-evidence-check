@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="用两份 TSV 复核有效线索、去重后的实付退款、净回款和成交率。无需登录，浏览器内计算。">
+  <link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/weekly/">
+  <title>代运营周报复算器 · 线索、净回款和成交率</title>
+  <style>
+    :root { color-scheme: light; --bg:#f4f1e8; --paper:#fffdfa; --ink:#202521; --sand:#e0dacb; --blue:#223d55; --muted:#555d59; --accent:#824025; font:16px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif; background:var(--bg); color:var(--ink); }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; }
+    header { background:var(--blue); color:#fffdf7; border-top:6px solid #c8a16b; }
+    .page { width:min(1080px,calc(100% - 40px)); margin-inline:auto; }
+    header .page { padding-block:26px 30px; }
+    h1 { margin:0; font:700 clamp(2.15rem,6vw,4rem)/1.15 "Songti SC", "SimSun", serif; }
+    h2 { margin:0 0 10px; font:700 1.5rem/1.25 "Songti SC", "SimSun", serif; }
+    p { margin-block:.5em; }
+    header p { margin:12px 0 0; }
+    main { padding-block:20px 28px; }
+    section, details { background:var(--paper); border:1px solid var(--sand); padding:16px; margin-bottom:16px; }
+    a { color:var(--blue); text-underline-offset:.2em; }
+    button, input, textarea { font:inherit; }
+    button { padding:7px 12px; background:var(--paper); color:var(--blue); border:1px solid var(--blue); border-radius:3px; cursor:pointer; }
+    button:hover:not(:disabled) { background:#e8edea; }
+    button.primary { background:var(--blue); color:#fff; }
+    button.primary:hover { background:#365873; }
+    button:disabled { border-color:var(--sand); color:var(--muted); cursor:default; }
+    :focus-visible { outline:3px solid #7355a3; outline-offset:3px; }
+    .tools, .dates { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:end; }
+    .tools { margin-top:14px; align-items:center; }
+    .dates label { display:grid; gap:3px; }
+    input:not([type=file]), textarea { background:var(--paper); color:var(--ink); border:1px solid #88948a; border-radius:2px; padding:6px 8px; }
+    #imports { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+    #imports label, #imports .file-label { display:block; margin-bottom:5px; }
+    #imports textarea { width:100%; min-height:143px; resize:vertical; }
+    input[type=file] { width:100%; margin-top:5px; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    .error { color:#8b2719; font-weight:700; }
+    #notice { min-height:1.5em; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:10px 0 14px; }
+    .metrics div { padding:9px; border-top:3px solid #477086; border-bottom:1px solid var(--sand); }
+    .metrics div:last-child { border-top-color:var(--accent); }
+    .metrics dd { margin:4px 0 0; font:bold clamp(1.15rem,3vw,1.75rem)/1.25 Georgia, serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .metrics dt { color:var(--muted); font-size:.84rem; }
+    tbody th { text-align:left; font-weight:400; }
+    th,td { border-bottom:1px solid var(--sand); padding:6px 10px; }
+    td { text-align:right; font-variant-numeric:tabular-nums; }
+    table { width:100%; border-collapse:collapse; }
+    summary { cursor:pointer; font-weight:700; }
+    [hidden] { display:none !important; }
+    footer { margin:0 auto 22px; }
+    @media (max-width:640px) { #imports { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .page { width:calc(100% - 24px); } }
+  </style>
+</head>
+<body>
+  <header><div class="page">
+    <h1>代运营周报复算器</h1>
+    <p>用线索和收退款流水算出可复核的净成交率、净回款，标明重复和被排除的记录。</p>
+  </div></header>
+
+  <main class="page">
+    <section aria-labelledby="inputs-title">
+      <h2 id="inputs-title">输入两份数据</h2>
+      <p class="muted">时间按北京时间，金额按人民币元。线索 ID 请使用能在两表关联的代号。</p>
+      <form id="form">
+        <div class="dates">
+          <label>统计起始日 <input id="start" type="date" required></label>
+          <label>截止时间（包含） <input id="cutoff" type="datetime-local" required></label>
+        </div>
+        <div id="imports">
+          <div><label for="leads">线索 TSV</label><textarea id="leads" spellcheck="false" placeholder="线索ID　提交时间　有效"></textarea>
+            <label class="file-label">读取线索文件 <input type="file" id="leads-file" accept=".tsv,.txt,text/tab-separated-values,text/plain"></label></div>
+          <div><label for="payments">流水 TSV</label><textarea id="payments" spellcheck="false" placeholder="流水ID　订单ID　线索ID　入账时间　类型　金额"></textarea>
+            <label class="file-label">读取流水文件 <input type="file" id="payments-file" accept=".tsv,.txt,text/tab-separated-values,text/plain"></label></div>
+        </div>
+        <div class="tools">
+          <button type="submit" class="primary" id="calculate">复算周报</button>
+          <button type="button" id="example">载入合成示例</button>
+          <a href="guide.html">查看模板与口径</a>
+        </div>
+      </form>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">本期复算结果</h2>
+      <p id="period" class="muted"></p>
+      <dl class="metrics">
+        <div><dt>有效线索</dt><dd id="lead-total"></dd></div>
+        <div><dt>净成交人数</dt><dd id="customer-total"></dd></div>
+        <div><dt>净成交率</dt><dd id="rate"></dd></div>
+        <div><dt>归因净回款（元）</dt><dd id="net"></dd></div>
+      </dl>
+      <table aria-label="复核明细"><tbody id="audit"></tbody></table>
+      <div class="tools"><button type="button" id="export">导出复算单 TSV</button></div>
+    </section>
+
+    <details>
+      <summary>怎么算</summary>
+      <p>同一线索 ID 按所有提供记录中的最早提交归属，且该条记录必须有效。只纳入属于这一批、从首次提交到截止分钟内的实付和退款。跨期旧线索和截止后流水留在输入中便于复核。</p>
+      <p>同一流水 ID 的完全相同记录只计一次。订单净实付为正才算净成交，多单同一线索只算一位成交客户。归因净回款为纳入的实付减退款。该结果供核对选定线索批次，与平台按自然时段汇总的财务报表口径可能不同。</p>
+    </details>
+  </main>
+
+  <footer class="page muted">CChello 整理。计算与文件读取均在此浏览器页面进行。欢迎自愿反馈用时、最容易遗漏的口径和是否复用，请勿附业务明细。<a href="mailto:support@cchello.com?subject=%E5%91%A8%E6%8A%A5%E5%A4%8D%E7%AE%97%E5%8F%8D%E9%A6%88">提交使用反馈</a></footer>
+
+  <script>
+    'use strict';
+
+    const leadColumns = ['线索ID', '提交时间', '有效'];
+    const paymentColumns = ['流水ID', '订单ID', '线索ID', '入账时间', '类型', '金额'];
+    const sample = {
+      start: '2026-11-30', cutoff: '2026-12-06T23:59',
+      leads: [
+        leadColumns,
+        ['L1', '2026-11-30 09:00', '是'], ['L1', '2026-12-02 10:00', '是'],
+        ['L2', '2026-12-01 10:00', '否'], ['L3', '2026-11-29 13:00', '是'],
+        ['L3', '2026-12-02 09:00', '是'], ['L4', '2026-12-06 23:59', '是'],
+        ['L5', '2026-12-01 11:00', '是'], ['L6', '2026-12-01 12:00', '是'],
+      ],
+      payments: [
+        paymentColumns,
+        ['A1', 'O1', 'L1', '2026-12-01 09:00', '实付', '200'], ['A1', 'O1', 'L1', '2026-12-01 09:00', '实付', '200'],
+        ['A2', 'O1', 'L1', '2026-12-03 10:00', '退款', '50'], ['B1', 'O2', 'L3', '2026-12-02 12:00', '实付', '120'],
+        ['C1', 'O3', 'L4', '2026-12-07 00:00', '实付', '100'], ['D1', 'O4', 'L5', '2026-12-01 13:00', '实付', '96'],
+        ['D2', 'O4', 'L5', '2026-12-05 10:00', '退款', '96'],
+      ],
+    };
+
+    function readTable(text, columns, name) {
+      const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/);
+      if (lines.shift().trim() !== columns.join('\t')) throw new Error(name + '表头应按此顺序排列：' + columns.join('、') + '。');
+      return lines.flatMap((line, index) => {
+        if (!line.trim()) return [];
+        const cells = line.split('\t').map(cell => cell.trim());
+        const label = name + '第 ' + (index + 2) + ' 行';
+        if (cells.length !== columns.length || cells.some(cell => !cell)) throw new Error(label + '有空白或列数不符。');
+        return [{ cells, label }];
+      });
+    }
+
+    function checkTime(value, label) {
+      if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(value)) throw new Error(label + '时间格式为 YYYY-MM-DD HH:mm。');
+      const iso = value.replace(' ', 'T');
+      const date = new Date(iso + ':00Z');
+      if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 16) !== iso) throw new Error(label + '日期或时间无效。');
+      return value;
+    }
+
+    function money(text, label) {
+      if (!/^\d{1,14}(?:\.\d{1,2})?$/.test(text)) throw new Error(label + '金额请填正数元，最多两位小数。');
+      const [yuan, decimals = ''] = text.split('.');
+      const amount = BigInt(yuan) * 100n + BigInt(decimals.padEnd(2, '0'));
+      if (amount === 0n) throw new Error(label + '金额须大于零。');
+      return amount;
+    }
+
+    function formatCents(amount) {
+      return String(amount / 100n) + '.' + String(amount % 100n).padStart(2, '0');
+    }
+
+    function compute(leadText, paymentText, start, cutoff) {
+      checkTime(start, '起始日');
+      checkTime(cutoff, '截止');
+      if (cutoff < start) throw new Error('截止时间早于统计起始日。');
+
+      const allLeads = new Map();
+      const leadStatus = new Map();
+      const leadRows = readTable(leadText, leadColumns, '线索表');
+      leadRows.forEach(({cells: [id, time, valid], label}) => {
+        checkTime(time, label);
+        if (valid !== '是' && valid !== '否') throw new Error(label + '「有效」只能填是或否。');
+        const key = id + '\t' + time;
+        if (leadStatus.has(key) && leadStatus.get(key) !== valid) throw new Error(label + '同一个 ID 的同一时间有冲突的有效状态。');
+        leadStatus.set(key, valid);
+        const previous = allLeads.get(id);
+        if (!previous || time < previous.time) allLeads.set(id, {time, valid});
+      });
+
+      const cohort = new Map();
+      for (const [id, lead] of allLeads) {
+        if (lead.valid === '是' && lead.time >= start && lead.time <= cutoff) cohort.set(id, lead.time);
+      }
+
+      const seen = new Map();
+      const orderOwners = new Map();
+      const orders = new Map();
+      let duplicatePayments = 0;
+      let outsideLead = 0;
+      let outsideTime = 0;
+      let included = 0;
+      readTable(paymentText, paymentColumns, '流水表').forEach(({cells: [id, order, lead, time, type, value], label}) => {
+        checkTime(time, label);
+        if (type !== '实付' && type !== '退款') throw new Error(label + '类型只能填实付或退款。');
+        const amount = money(value, label);
+        const fingerprint = [order, lead, time, type, String(amount)].join('\t');
+        if (seen.has(id)) {
+          if (seen.get(id) !== fingerprint) throw new Error(label + '与已有同 ID 流水内容冲突。');
+          duplicatePayments++;
+          return;
+        }
+        seen.set(id, fingerprint);
+
+        if (orderOwners.has(order) && orderOwners.get(order) !== lead) throw new Error(label + '的订单 ID 关联了不同线索。');
+        orderOwners.set(order, lead);
+        const entered = cohort.get(lead);
+        if (!entered) {
+          outsideLead++;
+          return;
+        }
+        if (time < entered || time > cutoff) {
+          outsideTime++;
+          return;
+        }
+
+        const record = orders.get(order) ?? {lead, paid: 0n, refunded: 0n};
+        if (type === '实付') record.paid += amount;
+        else record.refunded += amount;
+        orders.set(order, record);
+        included++;
+      });
+
+      let paid = 0n;
+      let refunded = 0n;
+      let convertedOrders = 0;
+      const customers = new Set();
+      for (const [id, order] of orders) {
+        if (order.refunded > order.paid) throw new Error('订单 ' + id + ' 的归因退款超出实付，请补齐或修正流水。');
+        paid += order.paid;
+        refunded += order.refunded;
+        if (order.paid > order.refunded) {
+          customers.add(order.lead);
+          convertedOrders++;
+        }
+      }
+
+      const denominator = BigInt(cohort.size);
+      const scaled = denominator ? (BigInt(customers.size) * 10000n + denominator / 2n) / denominator : null;
+      return {
+        head: {start, cutoff, leads: cohort.size, customers: customers.size, rate: scaled === null ? '—' : formatCents(scaled) + '%', net: formatCents(paid - refunded)},
+        audit: [
+          ['净成交订单数', convertedOrders], ['实付金额（元）', formatCents(paid)], ['退款金额（元）', formatCents(refunded)],
+          ['线索重复提交行', leadRows.length - allLeads.size], ['去重后未入本期的线索', allLeads.size - cohort.size],
+          ['计入的流水行', included], ['重复流水行', duplicatePayments], ['不属本期有效线索的流水行', outsideLead],
+          ['早于首提交或晚于截止的流水行', outsideTime],
+        ],
+      };
+    }
+
+    const get = id => document.getElementById(id);
+    const form = get('form');
+    const results = get('result');
+    const notice = get('notice');
+    const inputs = ['leads', 'payments'];
+    const pendingRead = new Map();
+    let latest = null;
+
+    function status(text, error = false) {
+      notice.textContent = text;
+      notice.classList.toggle('error', error);
+    }
+
+    function clearResult() {
+      latest = null;
+      results.hidden = true;
+    }
+
+    function encode(matrix) {
+      return matrix.map(row => row.join('\t')).join('\n');
+    }
+
+    function show(summary) {
+      latest = summary;
+      const {start, cutoff, leads, customers, rate, net} = summary.head;
+      get('period').textContent = '北京时间 ' + start + ' 至 ' + cutoff + '（含截止分钟）';
+      get('lead-total').textContent = String(leads);
+      get('customer-total').textContent = String(customers);
+      get('rate').textContent = rate;
+      get('net').textContent = net;
+      const fragment = document.createDocumentFragment();
+      summary.audit.forEach(([label, value]) => {
+        const row = document.createElement('tr');
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.textContent = label;
+        row.append(name);
+        row.insertCell().textContent = String(value);
+        fragment.append(row);
+      });
+      get('audit').replaceChildren(fragment);
+      results.hidden = false;
+    }
+
+    form.addEventListener('input', () => {
+      clearResult();
+      status('');
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      clearResult();
+      try {
+        const start = get('start').value + ' 00:00';
+        const cutoff = get('cutoff').value.replace('T', ' ');
+        show(compute(get('leads').value, get('payments').value, start, cutoff));
+        status('已复算。可核对纳入和排除的记录数后再导出。');
+      } catch (error) {
+        status(error.message, true);
+      }
+    });
+
+    inputs.forEach(id => {
+      get(id).addEventListener('input', () => {
+        pendingRead.delete(id);
+        get('calculate').disabled = pendingRead.size > 0;
+      });
+      get(id + '-file').addEventListener('change', async event => {
+        const file = event.currentTarget.files[0];
+        if (!file) return;
+        clearResult();
+        const request = Symbol(id);
+        pendingRead.set(id, request);
+        get('calculate').disabled = true;
+        get(id).value = '';
+        try {
+          const content = new TextDecoder('utf-8', {fatal: true}).decode(await file.arrayBuffer());
+          if (pendingRead.get(id) === request) {
+            get(id).value = content;
+            status('已读取文件。');
+          }
+        } catch {
+          if (pendingRead.get(id) === request) status('无法读取文件，请采用 UTF-8 TSV。', true);
+        } finally {
+          if (pendingRead.get(id) === request) pendingRead.delete(id);
+          get('calculate').disabled = pendingRead.size > 0;
+        }
+      });
+    });
+
+    get('example').addEventListener('click', () => {
+      pendingRead.clear();
+      get('calculate').disabled = false;
+      inputs.forEach(id => {
+        get(id).value = encode(sample[id]);
+        get(id + '-file').value = '';
+      });
+      get('start').value = sample.start;
+      get('cutoff').value = sample.cutoff;
+      form.requestSubmit();
+    });
+
+    get('export').addEventListener('click', () => {
+      if (!latest) return;
+      const {start, cutoff, leads, customers, rate, net} = latest.head;
+      const metrics = [['指标', '值'], ['开始（北京时间）', start], ['截止（北京时间，含截止分钟）', cutoff], ['有效线索', leads], ['净成交人数', customers], ['净成交率', rate], ['归因净回款（元）', net], ...latest.audit];
+      const address = URL.createObjectURL(new Blob(['\uFEFF', encode(metrics), '\n'], {type: 'text/tab-separated-values;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = address;
+      link.download = 'weekly-reconciliation.tsv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(address), 1000);
+    });
+  </script>
+</body>
+</html>

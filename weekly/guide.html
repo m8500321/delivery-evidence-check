@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+  <meta name="description" content="代运营周报怎么核对有效线索、退款和净回款。两份可复制的 TSV、两个有答案的算例和同一批线索的归因规则。">
+  <link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/weekly/guide.html">
+  <title>代运营周报怎么核对有效线索、净回款和成交率</title>
+  <style>
+    :root { background:#f4f1e8; color:#202521; font:16px/1.7 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    header { color:#fffdf7; background:#223d55; border-top:6px solid #c8a16b; padding-block:26px; }
+    h1,h2 { line-height:1.28; font-family:"Songti SC", "SimSun", serif; }
+    h1 { font-size:clamp(2rem,6vw,3.5rem); margin:0 0 12px; max-width:21em; }
+    h2 { margin-top:30px; }
+    .page { width:min(840px,calc(100% - 36px)); margin:0 auto; }
+    main { padding-block:10px 30px; }
+    a { color:#223d55; text-underline-offset:.2em; }
+    header a { color:#f9dfa2; }
+    li { margin-bottom:8px; }
+    .rule, details { background:#fffdfa; border:1px solid #dfd5c0; padding:11px 15px; }
+    .rule { border-left:4px solid #824025; }
+    details { margin-block:12px; }
+    summary { cursor:pointer; font-weight:700; }
+    code { overflow-wrap:anywhere; }
+    :focus-visible { outline:3px solid #7355a3; outline-offset:3px; }
+    footer { color:#555d59; font-size:.9rem; margin-bottom:24px; }
+  </style>
+</head>
+<body>
+  <header><div class="page">
+    <h1>代运营周报怎么核对有效线索、净回款和成交率</h1>
+    <p>先定同一批线索和同一个截止时刻，再把实付、退款和成交客户放在一张复算单里。</p>
+    <a href="index.html">打开周报复算器</a> · <a href="weekly-review-cn.zip" download>下载离线练习包</a>
+  </div></header>
+
+  <main class="page">
+    <h2>先分清订单表和钱的流水</h2>
+    <p>订单导出里有几张订单，和本周收到几笔钱，是两个口径。有的单先创建后付款，同一单也可能分两次退款。Shopify 的销售和付款财务报表分别统计不同事件。它的官方文档还给出了报告计时和筛选逻辑不同造成的差异。<a href="https://help.shopify.com/zh-CN/manual/reports-and-analytics/discrepancies/sales-discrepancies">Shopify 报表差异说明</a></p>
+    <p class="rule">这份复算按线索批次归因。先找本期首次提交且有效的线索，再算从提交到报告截点累计实际收了多少、退了多少。整店在同一个自然周的净付款，需要用整店的付款口径另算。</p>
+
+    <h2>用两张表开工</h2>
+    <ol>
+      <li>线索表保留历史出现过的线索 ID。用同一代号去重，按北京时间最早提交归属，最早那条须已核验有效。<a href="leads-template.tsv" download>线索表表头</a></li>
+      <li>流水表保留订单 ID、线索 ID、入账时间和正数人民币金额。实付、退款分行，同一流水 ID 的完全相同记录只算一次。<a href="payments-template.tsv" download>流水表表头</a></li>
+      <li>给周报写明起始日和截止分钟，并在两张表使用同一时区。导入后核对被排除记录与重复行，最后导出复算单。</li>
+    </ol>
+    <p>从表格复制时请带上表头。数据文件用 UTF-8 TSV，由 Tab 分隔。报告「净成交人数」只数至少有一张净实付为正的订单的线索 ID。若有效线索为零，成交率显示「—」。同 ID 的流水金额冲突、同一订单关联不同线索或退款超出纳入实付时，先改错或补数据。</p>
+
+    <h2>用两组带答案的数据核对</h2>
+    <p>两组均为合成数据，无真实客户身份和交易。先按说明设时间并复算，再展开答案。</p>
+    <section aria-label="常规周报">
+      <p><strong>常规周报</strong> · 起始日 2026-11-30，截止 2026-12-06 23:59。 <a href="fixtures/weekly-mixed/leads.tsv" download>线索</a> · <a href="fixtures/weekly-mixed/payments.tsv" download>流水</a> · <a href="fixtures/weekly-mixed/README.md">逐笔复核说明</a></p>
+      <details><summary>查看常规周报答案</summary><p>7 位有效线索，3 位净成交，成交率 42.86%。实付 151.14 元，退款 54.80 元，归因净回款 96.34 元。</p></details>
+    </section>
+    <section aria-label="零成交对照">
+      <p><strong>零成交对照</strong> · 起始日 2026-12-01，截止 2026-12-04 12:00。 <a href="fixtures/zero-conversions/leads.tsv" download>线索</a> · <a href="fixtures/zero-conversions/payments.tsv" download>流水</a> · <a href="fixtures/zero-conversions/README.md">逐笔复核说明</a></p>
+      <details><summary>查看零成交对照答案</summary><p>3 位有效线索，0 位净成交，成交率 0.00%。实付和退款各 17.50 元，归因净回款 0.00 元。</p></details>
+    </section>
+
+    <h2>交给同事复核哪三项</h2>
+    <ul>
+      <li>一个重复线索是否在历史出现过，为什么算本期或排除。</li>
+      <li>一笔全额或部分退款，是否发生在截点之前，原实付是否同单同线索。</li>
+      <li>同一个人下两张单时，订单与成交人数有没有各自去重。</li>
+    </ul>
+    <p>浏览器计算结果只含汇总和批次边界，原始数据留在当前页面。需要跨团队交接时，按授权在团队自己的环境里保留对应原表。</p>
+  </main>
+  <footer class="page">CChello 整理</footer>
+</body>
+</html>

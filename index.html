@@ -176,6 +176,7 @@
   <footer class="page">
     <p data-en="Editing and export run in this page. Export anything you want to keep before closing or reloading.">输入、核对和导出都在当前页面运行。关闭或刷新页面之前，请导出需要保留的内容。</p>
     <p><span data-en="Made by CChello">CChello 整理</span> · <a href="https://github.com/m8500321/delivery-evidence-check/issues/new" data-en="Report a tool issue">反馈工具问题</a><span data-en=". Please leave real client materials out of reports.">。请勿附上真实客户材料。</span></p>
+    <p id="weekly-check" hidden><a href="weekly/">复算代运营周报的净回款和成交率</a></p>
   </footer>
 
   <script>
@@ -503,6 +504,7 @@
       const region = locale === 'zh-HK' ? 'hk' : 'ru';
       document.querySelector('.masthead a[download]').href = 'regions/' + region + '/practice.zip';
     }
+    if (locale === 'zh-CN' && location.protocol === 'https:') find('weekly-check').hidden = false;
     render();
   </script>
 </body>

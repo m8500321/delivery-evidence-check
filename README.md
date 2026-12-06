@@ -8,6 +8,8 @@
 
 [香港繁中練習與工具](https://m8500321.github.io/delivery-evidence-check/regions/hk/) · [Практикум и инструмент на русском](https://m8500321.github.io/delivery-evidence-check/regions/ru/)
 
+[代运营周报复算器](https://m8500321.github.io/delivery-evidence-check/weekly/)接受线索和收退款 TSV，复算净成交和回款。[口径与可下载算例](https://m8500321.github.io/delivery-evidence-check/weekly/guide.html)
+
 ## 开始
 
 1. 点击「查看示例」并载入，看看一条已核对记录、一条冲突和一条证据缺口长什么样。
