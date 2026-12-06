@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/field-kits/receiving-review/">
+  <title>采购到货与上架交接练习</title>
+  <style>
+    :root { color-scheme: light; color: #202b27; background: #f4f4ed; font: 100%/1.65 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 48rem; margin: 0 auto; padding: 2rem clamp(1rem, 5vw, 2.5rem) 4rem; }
+    header { padding-block-end: 1.25rem; border-block-end: 3px solid #305747; }
+    h1, h2, p { margin-block: 0 0.65rem; }
+    h1 { line-height: 1.25; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    h2 { font-size: 1.2rem; }
+    section { margin-block-start: 1.55rem; }
+    dl { margin: 0; }
+    dl > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.35rem; padding-block: 0.4rem; border-block-end: 1px solid #d5d9cb; }
+    dt { color: #365e4e; font-weight: 700; }
+    dd { margin: 0; }
+    ol { padding-inline-start: 1.4rem; }
+    li { margin-block-end: 0.45rem; }
+    label { display: block; font-weight: 650; }
+    textarea { display: block; box-sizing: border-box; width: 100%; min-height: 8rem; padding: 0.65rem; background: #fff; color: inherit; font: inherit; border: 1px solid #6a7d72; border-radius: 0.25rem; }
+    details { margin-block-start: 1rem; background: #e7ede3; padding: 0.85rem 1rem; border-radius: 0.35rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    summary:focus-visible, textarea:focus-visible { outline: 3px solid #246447; outline-offset: 3px; }
+    details > p { margin-block-start: 0.65rem; }
+    footer { margin-block-start: 1.55rem; color: #4c5b51; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="相关练习"><a href="../operations-review/">运营交接练习</a></nav>
+  <header>
+    <h1>到货 12 件，哪些能进入上架审核？</h1>
+    <p>采购、收货和运营交接练习。记录和商品均为合成样例，单文件可离线打开。</p>
+  </header>
+
+  <section aria-labelledby="contract">
+    <h2 id="contract">采购确认单与供应商旧稿</h2>
+    <dl>
+      <div><dt>C01</dt><dd>当前批次采购确认。TR-01 应交 12 套。每套一件折叠桌面收纳架，宽 32 cm、深 18 cm，另附说明卡一张。</dd></div>
+      <div><dt>S01</dt><dd>供应商旧稿把 TR-01 写成宽 34 cm、深 18 cm。</dd></div>
+      <div><dt>S02</dt><dd>旧稿写适合户外、可承重 8 kg。随附材料中未见防水或承重检测报告。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="receiving">
+    <h2 id="receiving">当批收货实测记录</h2>
+    <dl>
+      <div><dt>R01</dt><dd>实收 12 件。U001–U011 均为宽 32 cm、深 18 cm。U012 为宽 34 cm、深 18 cm。</dd></div>
+      <div><dt>R02</dt><dd>U001–U010 及 U012 随附说明卡。U011 缺说明卡。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="operations">
+    <h2 id="operations">当前运营确认单</h2>
+    <dl>
+      <div><dt>O01</dt><dd>这批 TR-01 的上架尺寸为宽 32 cm、深 18 cm。</dd></div>
+      <div><dt>O02</dt><dd>确认用于室内干燥环境。承重上限等待供应商给出证据。</dd></div>
+      <div><dt>O03</dt><dd>确认上架清单为折叠架一件、说明卡一张。</dd></div>
+      <div><dt>O04</dt><dd>本轮尚未批准折扣、赠品、认证标志或发货时效。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="exercise">
+    <h2 id="exercise">写四行交接</h2>
+    <ol>
+      <li>写出符合尺寸与包装两项的件数、件号和依据。</li>
+      <li>写出每条例外的件号、处理人和下一个动作。</li>
+      <li>拟一条商品页文案，注明依据和暂缓的主张。</li>
+      <li>说清楚谁决定最终可售库存。</li>
+    </ol>
+    <label for="handoff">交接草稿</label>
+    <textarea id="handoff" autocomplete="off" aria-describedby="save-note" placeholder="对象｜状态｜原件行号｜后续负责人和动作"></textarea>
+    <p id="save-note">请在离开前把草稿复制到自己的交接表。</p>
+    <details>
+      <summary>展开参考交接与依据</summary>
+      <ol>
+        <li>U001–U010 共 10 套。按 C01 检查，R01 尺寸符合且 R02 包装齐，报后续审核。</li>
+        <li>U011 缺卡，仓库留置，待补卡后复验，依据 C01、R02。U012 宽 34 cm，仓库隔离，采购向供应商核对错规格件，依据 C01、R01。两件例外互不重叠。</li>
+        <li>按 O01–O03 可写“TR-01 折叠桌面收纳架，宽 32 cm、深 18 cm，适用于室内干燥环境。每套含折叠架一件、说明卡一张。”户外和承重用语仍待相应证据与运营确认，依据 S02、O02。其余营销主张等批准，依据 O04。</li>
+        <li>运营及库存负责人根据正式检查与审批决定可售数量。本例当前状态是 10 套进入后续审核、2 件待跟进。</li>
+      </ol>
+    </details>
+  </section>
+  <footer>
+    <p>由 CChello 团队整理。正式验收、产品合规审核和库存放行由对应负责人按企业要求完成。</p>
+    <p><a href="receiving-review-offline.html" download>下载单文件离线练习</a> · <a href="https://claudeu.com/practice/sku-claims-review/?from=receiving-review-pages">继续做 SKU 文案核对</a></p>
+  </footer>
+</main>
+</body>
+</html>
