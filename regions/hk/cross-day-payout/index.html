@@ -65,5 +65,19 @@
     <p>CChello 團隊整理，原件及金額均為合成。 <a href="https://docs.stripe.com/reports/payout-reconciliation">Stripe 撥款對賬說明</a></p>
     <p><a href="../payout-reconciliation/">上道練習的收款同待撥例</a> · <a href="https://claudeu.com/practice/hk-checkout/?from=hk-cross-day-payout">續做網店免運練習</a></p>
   </footer>
+  <section aria-labelledby="batch-id-text">
+    <h2 id="batch-id-text">兩邊同是 HK$592，哪兩個批次仍要追查？</h2>
+    <p>平台與銀行的合成流水各列出兩個看似相近的批次號 <code>0007</code> 和 <code>7</code>。先保留原始文字，逐批匯總平台收款及退款，再對銀行入賬。</p>
+    <p><a href="batch-id-text/platform.tsv" download>下載平台流水 TSV</a> · <a href="batch-id-text/bank.tsv" download>下載銀行入賬 TSV</a> · <a href="batch-id-text/batch-id-text.zip" download>下載完整離線練習 ZIP</a></p>
+    <details>
+      <summary>查看金額明細與匯入做法</summary>
+      <ul>
+        <li><code>0007</code> 平台淨額 HK$390，銀行 HK$202。</li>
+        <li><code>7</code> 平台淨額 HK$202，銀行 HK$390。</li>
+        <li>轉成數字後兩批會合計為 HK$592，因而誤判相符。批次 <code>102</code> 則是平台有真實零額，銀行缺該批次記錄。</li>
+      </ul>
+      <p>Excel 可由「從文字/CSV」匯入，在資料轉換時把批次號設定為文字，見到 <code>0007</code> 和 <code>7</code> 都原樣保留後才載入。也可解壓跑 <code>python verify.py</code>。題目的流水和金額全是合成資料，已用 Python 復算。<a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">Microsoft 保留前置零說明</a></p>
+    </details>
+  </section>
 </main>
 </html>
