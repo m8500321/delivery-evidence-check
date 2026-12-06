@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>香港網店跨日對數練習</title>
+<meta name="description" content="以兩個香港時間截數點逐批核對平台自動撥款和銀行入賬。三份合成原件可下載。">
+<link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/regions/hk/cross-day-payout/">
+<style>
+  :root { background:#f5f3e9; color:#1b2923; font:16px/1.65 "Microsoft JhengHei","PingFang HK",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  main { width:min(47rem,calc(100% - 2rem)); margin:2rem auto; }
+  header { margin-top:1rem; border-top:5px solid #175341; border-bottom:1px solid #a5b5ad; padding:1.25rem 0 1.2rem; }
+  h1 { margin:0; color:#174233; font:700 clamp(1.85rem,6vw,3rem)/1.18 "PMingLiU",Georgia,serif; }
+  h2 { margin:0 0 .42rem; font-size:1.24rem; }
+  p { margin:.62rem 0; }
+  a { color:#135842; text-underline-offset:.2em; }
+  a:focus-visible,summary:focus-visible { outline:2px solid #2857a0; outline-offset:3px; }
+  .work { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+  section,details { border:1px solid #abbfb2; background:#fffdf8; padding:1rem; min-width:0; }
+  ul,ol { padding-left:1.5rem; margin:.4rem 0; }
+  li + li { margin-top:.35rem; }
+  summary { color:#154936; font-weight:700; cursor:pointer; }
+  .scroll { overflow-x:auto; margin-top:.6rem; }
+  table { border-collapse:collapse; min-width:29rem; width:100%; font-variant-numeric:tabular-nums; }
+  th,td { padding:.36rem .42rem; border-bottom:1px solid #d2ddd2; text-align:left; white-space:nowrap; }
+  footer { margin-top:1.5rem; border-top:1px solid #abbfb2; padding:.65rem 0; }
+  @media(max-width:39rem) { .work { grid-template-columns:1fr; } }
+</style>
+<main>
+  <nav aria-label="香港練習"><a href="../">香港網店練習</a></nav>
+  <header>
+    <h1>香港網店跨日對數練習</h1>
+    <p>兩批自動撥款先後入銀行。兩日總額對得上，逐批有冇入錯數？</p>
+    <p>用 12 月 1 日及 2 日 18:00 兩次截數核對，時間為香港時間，金額為港元。</p>
+  </header>
+  <div class="work">
+    <section aria-labelledby="records"><h2 id="records">下載原件</h2>
+      <ul>
+        <li><a href="payout-batches.csv" download>平台撥款批次 CSV</a></li>
+        <li><a href="payout-items.tsv" download>平台明細 TSV</a></li>
+        <li><a href="bank-credits.tsv" download>銀行入賬 TSV</a></li>
+        <li><a href="cross-day-payout.zip" download>完整離線練習包 ZIP</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="tasks"><h2 id="tasks">逐批試做</h2>
+      <ol>
+        <li>按批次歸集收款、退款和手續費，對批次淨額。</li>
+        <li>按兩次截數對銀行附言，分開已入賬、未到預計時間、到期未見和金額差異。</li>
+        <li>交更時留下要追查的批次、銀行附言及金額。</li>
+      </ol>
+    </section>
+  </div>
+  <details><summary>核對答案</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="逐批對數答案"><table><thead><tr><th scope="col">截數</th><th scope="col">批次</th><th scope="col">應收</th><th scope="col">實收</th><th scope="col">差額</th></tr></thead><tbody>
+      <tr><td>12 月 1 日</td><td>DEMO-P110</td><td>1,750.65</td><td>1,743.40</td><td>−7.25</td></tr>
+      <tr><td>12 月 1 日</td><td>DEMO-P111</td><td>1,501.00</td><td>未到預計時間</td><td>—</td></tr>
+      <tr><td>12 月 2 日</td><td>DEMO-P110</td><td>1,750.65</td><td>1,743.40</td><td>−7.25</td></tr>
+      <tr><td>12 月 2 日</td><td>DEMO-P111</td><td>1,501.00</td><td>1,508.25</td><td>+7.25</td></tr>
+    </tbody></table></div>
+    <p>第二日兩邊總額同為 <strong>HK$3,251.65</strong>，逐批差額的絕對值合計 <strong>HK$14.50</strong>。保留 <code>DEMO-P110 / DEMO-B071</code> 同 <code>DEMO-P111 / DEMO-B072</code> 追查，另將未能對到批次的 <code>DEMO-B099</code> 留作待分類。</p>
+  </details>
+  <footer>
+    <p>CChello 團隊整理，原件及金額均為合成。 <a href="https://docs.stripe.com/reports/payout-reconciliation">Stripe 撥款對賬說明</a></p>
+    <p><a href="../payout-reconciliation/">上道練習的收款同待撥例</a> · <a href="https://claudeu.com/practice/hk-checkout/?from=hk-cross-day-payout">續做網店免運練習</a></p>
+  </footer>
+</main>
+</html>
