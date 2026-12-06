@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-07T03:04:57+08:00",
+  "components": [
+    {
+      "url": "https://claudeu.com/assets/csv-review-core.js",
+      "source_sha256": "47b48adbdb1c821c87788ad5cd600ccd8b19aec63937058d7dee947d5e361087"
+    },
+    {
+      "url": "https://claudeu.com/downloads/weekly-ledger-review-skill.zip",
+      "source_sha256": "e509fe60afd48b2f5bfef079a683a1bd29f88e7a879a68c6e0dd772c08b3f975"
+    }
+  ],
+  "cases": [
+    {
+      "input": "同一订单两次退款.tsv",
+      "input_sha256": "910b6ee4a89b7f0370f46432d4700b552b5d9e3fd9e4de281778fc9a30dadbde",
+      "amount_review": {
+        "row_count": 7,
+        "counts": {
+          "valid": 7,
+          "zero": 0,
+          "missing": 0,
+          "non-cny": 0,
+          "invalid": 0
+        },
+        "column_sum": "397.60",
+        "signed_sum": "321.60",
+        "preserved_leading_zero": true,
+        "retained_all_rows": true
+      },
+      "ledger_review": {
+        "status": "可核",
+        "net_yuan": "193.60",
+        "detail": "唯一实付 231.60 元，退款 38.00 元，跳过完全重复 1 行。"
+      }
+    },
+    {
+      "input": "重复流水金额冲突.tsv",
+      "input_sha256": "3db0debd8efaba961b187c58ce63f0915e4a3624ff2b537b6a60877d1cbd03cf",
+      "amount_review": {
+        "row_count": 7,
+        "counts": {
+          "valid": 7,
+          "zero": 0,
+          "missing": 0,
+          "non-cny": 0,
+          "invalid": 0
+        },
+        "column_sum": "398.60",
+        "signed_sum": "322.60",
+        "preserved_leading_zero": true,
+        "retained_all_rows": true
+      },
+      "ledger_review": {
+        "status": "重复冲突",
+        "net_yuan": "",
+        "detail": "以下流水ID存在不同记录：000101"
+      }
+    }
+  ],
+  "source_type": "fully synthetic trade records"
+}

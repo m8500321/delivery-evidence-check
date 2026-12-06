@@ -19,6 +19,7 @@
 - [CSV 金额复核台](https://claudeu.com/tools/csv-review/) 可以在浏览器粘贴或读取 UTF-8 CSV/TSV 并导出逐行复核结果。
 
 - [周报流水复核 Skill](skills/)可安装到项目，附三份合成账单和只读复算脚本。
+- [运营退款周报复核练习](field-kits/refund-handoff/) 用同一张合成表演示两笔退款、重复实付和冲突行如何影响净额。
 
 ## 开始
 
