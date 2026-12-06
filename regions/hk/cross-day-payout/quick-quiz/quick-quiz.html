@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>午更對數快測｜跨日撥款</title>
+<style>
+@page{size:A4;margin:16mm}
+:root{font:16px/1.55 "Microsoft JhengHei","PingFang HK",sans-serif;color:#19322a;background:#f4f1e8}
+*{box-sizing:border-box}body{margin:0}main{width:min(45rem,calc(100% - 2rem));margin:2rem auto;padding:1.4rem;background:#fffdf8;border-top:5px solid #18553f}
+h1{font:700 clamp(1.75rem,5vw,2.5rem)/1.2 Georgia,"PMingLiU",serif;margin:.25rem 0 .5rem}h2{font-size:1.17rem;margin:1.1rem 0 .35rem}
+p{margin:.35rem 0 .65rem}.label{color:#466559}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:28rem;font-variant-numeric:tabular-nums}
+th,td{padding:.35rem .45rem;text-align:left;border-bottom:1px solid #bacbc1}th{background:#eef3eb}td{white-space:nowrap}ol{padding-left:1.45rem}li+li{margin-top:.55rem}
+.line{height:1.25rem;border-bottom:1px solid #6d8676;margin:.4rem 0 .55rem}a{color:#135842}.footer{margin-top:1.35rem;padding-top:.55rem;border-top:1px solid #bacbc1;font-size:.9rem}
+@media print {:root{font-size:11pt;background:white}main{margin:0;width:100%;padding:.5rem 0;border-width:3px}.scroll{overflow:visible}table{min-width:0}section,table{break-inside:avoid}.footer{font-size:9pt}}
+</style>
+<main>
+  <p class="label">企業、會計與財務概論課後延伸 · 8 分鐘 · 合成資料</p>
+  <h1>午更對數快測</h1>
+  <p>你在 12 月 2 日分別於 11:00 和 11:30 接手網店收款。只用截數時已出現的銀行入賬，找出邊一項值得交俾下一更追查。時間均為香港時間，金額為港元。</p>
+  <section><h2>平台批次</h2><div class="scroll" role="region" aria-label="平台批次資料" tabindex="0">
+  <table><thead><tr><th scope="col">批次</th><th scope="col">應收</th><th scope="col">預計入賬</th></tr></thead>
+  <tbody><tr><td>DEMO-P110</td><td>1,750.65</td><td>12 月 1 日 17:00</td></tr><tr><td>DEMO-P111</td><td>1,501.00</td><td>12 月 2 日 16:00</td></tr></tbody></table></div></section>
+  <section><h2>銀行資料</h2><div class="scroll" role="region" aria-label="銀行入賬資料" tabindex="0">
+  <table><thead><tr><th scope="col">記錄</th><th scope="col">入賬時刻</th><th scope="col">付款附言</th><th scope="col">入賬</th></tr></thead>
+  <tbody><tr><td>DEMO-B071</td><td>12 月 1 日 15:41</td><td>DEMO-P110</td><td>1,743.40</td></tr><tr><td>DEMO-B099</td><td>12 月 2 日 10:00</td><td>OTHER-301</td><td>399.00</td></tr><tr><td>DEMO-B072</td><td>12 月 2 日 11:26</td><td>DEMO-P111</td><td>1,508.25</td></tr></tbody></table></div></section>
+  <section><h2>三個交更問題</h2>
+  <ol>
+    <li>11:00 時，P111 算「未到預計時間」、「到期未見」還是「金額有差異」？寫下時間證據。<div class="line"></div></li>
+    <li>11:30 時，符合批次的銀行收款合計是多少？列出兩批實收減應收的差額。<div class="line"></div></li>
+    <li>399 元應否納入撥款合計？寫出你要留低的銀行記錄及附言。<div class="line"></div></li>
+  </ol></section>
+  <p class="footer">CChello 團隊編製。數值與識別碼均為合成。可用於銀行對賬課後延伸。 <a href="https://m8500321.github.io/delivery-evidence-check/regions/hk/cross-day-payout/">公開原件與完整練習</a></p>
+</main>
+</html>

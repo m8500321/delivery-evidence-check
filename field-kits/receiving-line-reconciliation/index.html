@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采购总数对上后的逐行核对</title>
+<meta name="description" content="用五条合成采购订单明细、七条收退流水核查净收、单位错配和重复记录。">
+<link rel="canonical" href="https://m8500321.github.io/delivery-evidence-check/field-kits/receiving-line-reconciliation/">
+<style>
+:root { background:#f6f3eb; color:#26352e; font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { width:min(51rem,calc(100% - 2rem)); margin:1.7rem auto; }
+header { padding:1.1rem 0; margin-top:1rem; border-block:4px solid #345444; border-bottom-width:1px; }
+h1 { margin:0; font:700 clamp(1.85rem,5.7vw,3rem)/1.2 "Songti SC","SimSun",Georgia,serif; }
+h2 { margin:0 0 .44rem; font-size:1.22rem; }
+p { margin:.64rem 0; }
+a { color:#135c47; text-underline-offset:.22em; }
+a:focus-visible,summary:focus-visible { outline:2px solid #2858a4; outline-offset:3px; }
+.work { display:grid; grid-template-columns:1fr 1.4fr; gap:1rem; margin:1rem 0; }
+section,details { background:#fffdf8; border:1px solid #adbbb0; padding:1rem; min-width:0; }
+ul,ol { padding-left:1.55rem; margin:.45rem 0; }
+li + li { margin-top:.43rem; }
+summary { color:#174b35; cursor:pointer; font-weight:700; }
+.scroll { overflow-x:auto; margin-top:.63rem; }
+table { border-collapse:collapse; min-width:29rem; width:100%; font-variant-numeric:tabular-nums; }
+th,td { padding:.4rem .47rem; border-bottom:1px solid #d1ded4; text-align:left; white-space:nowrap; }
+footer { border-top:1px solid #adbbb0; margin-top:1.35rem; padding:.65rem 0; }
+@media(max-width:39rem) { .work { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="材料入口"><a href="../receiving-review/">采购到货与上架验收</a></nav>
+  <header>
+    <h1>采购总数对上后的逐行核对</h1>
+    <p>第一张单订了 20 件，按流水复算也收到 20 件。现在按订单行核对库存能否确认。</p>
+    <p>五行合成订单、七条收退流水。适用于采购、仓库及库存交接练习。</p>
+  </header>
+  <div class="work">
+    <section aria-labelledby="inputs">
+      <h2 id="inputs">下载原件</h2>
+      <ul>
+        <li><a href="purchase-order-lines.tsv" download>采购订单明细 TSV</a></li>
+        <li><a href="receipts-and-returns.tsv" download>到货与退货流水 TSV</a></li>
+        <li><a href="receiving-line-reconciliation.zip" download>完整离线练习包 ZIP</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="tasks">
+      <h2 id="tasks">逐行交接</h2>
+      <ol>
+        <li>按订单行关联到货与退货流水，检查编号和计量单位。</li>
+        <li>用到货减退货计算净收，再与该行订单量比较。</li>
+        <li>单位或流水未核清时，差额留空，并写下待查记录。</li>
+      </ol>
+      <p>解压后可以用 Python 3 运行包里的 <code>reproduce.py</code> 独立复算。</p>
+    </section>
+  </div>
+  <details>
+    <summary>展开逐行答案</summary>
+    <div class="scroll" role="region" aria-label="逐行验收结果" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">订单行</th><th scope="col">订购</th><th scope="col">核定净收</th><th scope="col">差额</th><th scope="col">情况</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PO-4607-01</th><td>12</td><td>11</td><td>−1</td><td>少收</td></tr>
+          <tr><th scope="row">PO-4607-02</th><td>8</td><td>9</td><td>+1</td><td>多收</td></tr>
+          <tr><th scope="row">PO-4608-01</th><td>5</td><td>—</td><td>—</td><td>单位待核</td></tr>
+          <tr><th scope="row">PO-4609-01</th><td>10</td><td>—</td><td>—</td><td>流水编号重复</td></tr>
+          <tr><th scope="row">PO-4610-01</th><td>7</td><td>7</td><td>0</td><td>退货后对上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>第一张单的行差额相抵，采购和仓库仍需逐行查少收和多收。</p>
+  </details>
+  <footer><p>CChello 团队整理。全部订单、编号及流水均为合成。</p></footer>
+</main>
+</body>
+</html>

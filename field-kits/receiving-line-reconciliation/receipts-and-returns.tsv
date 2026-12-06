@@ -1,0 +1,8 @@
+warehouse	movement_id	po	line	unit	qty
+WH-A	R001	PO-4607	01	盒	11
+WH-A	R002	PO-4607	02	盒	9
+WH-A	R003	PO-4608	01	箱	5
+WH-A	R004	PO-4609	01	件	10
+WH-A	R004	PO-4609	01	件	10
+WH-A	R005	PO-4610	01	件	8
+WH-A	R006	PO-4610	01	件	-1
