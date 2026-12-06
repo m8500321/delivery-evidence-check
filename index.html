@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给商品规格、客户需求和实验记录逐项标来源。浏览器本地核对并导出交付表。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>交付核对台</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ea;
+      --sheet: #fffdf6;
+      --ink: #1c251f;
+      --muted: #5e665d;
+      --line: #c3c8ba;
+      --green: #175341;
+      --amber: #83401f;
+      --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+      font: 16px/1.55 var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { color: var(--amber); }
+    :focus-visible { outline: 3px solid #2858a4; outline-offset: 3px; }
+    .page { width: min(1100px, 100% - 68px); margin-inline: auto; }
+    .masthead { background: var(--green); color: var(--sheet); border-top: 7px solid #ceac68; }
+    .masthead .page { padding-block: 26px 34px; }
+    .masthead a { color: #ede0aa; }
+    .masthead-title { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+    .masthead-title a { margin-bottom: 8px; }
+    h1 { margin: 0; font: 700 clamp(2.55rem, 6vw, 4.4rem)/1.12 var(--serif); letter-spacing: -.045em; }
+    .masthead p { margin: 12px 0 0; }
+    main { padding-block: 26px 32px; }
+    section + section { margin-top: 26px; }
+    h2 { font: 700 1.45rem/1.25 var(--serif); margin: 0; }
+    .toolbar, .heading, .filters, .editor-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .heading { justify-content: space-between; }
+    .toolbar { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    button { border: 1px solid var(--green); background: var(--sheet); color: var(--green); border-radius: 3px; min-height: 40px; padding: 6px 12px; cursor: pointer; }
+    button:hover:not(:disabled) { background: #e6ece3; }
+    button:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
+    button.primary { background: var(--green); color: var(--sheet); }
+    button.primary:hover { background: #236d57; }
+    .subtle { color: var(--muted); }
+    .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0 12px; border: 1px solid var(--line); background: var(--sheet); }
+    .counts > div { padding: 11px 14px; border-inline-start: 4px solid var(--green); }
+    .counts > div + div { border-inline-start-color: var(--amber); border-block: 0; }
+    .counts > div:last-child { border-inline-start-color: #646d61; }
+    .counts dt { font-size: .85rem; }
+    .counts dd { font: 700 1.85rem/1.25 Georgia, serif; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+    .filters { margin-block: 14px 11px; }
+    .filters label { display: grid; gap: 2px; font-size: .86rem; }
+    .filters label:first-child { flex: 1 1 230px; }
+    input, select, textarea { min-width: 0; color: var(--ink); border: 1px solid #8a9688; border-radius: 2px; background: var(--sheet); padding: 7px 9px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--sheet); }
+    table { border-collapse: collapse; width: 100%; text-align: start; min-width: 740px; table-layout: fixed; }
+    th, td { padding: 11px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    th { font-size: .85rem; background: #e7ebe3; }
+    th:nth-child(1) { width: 16%; }
+    th:nth-child(2) { width: 23%; }
+    th:nth-child(3) { width: 16%; }
+    th:nth-child(4) { width: 13%; }
+    th:nth-child(6) { width: 9%; }
+    tr:last-child td { border-bottom: 0; }
+    td button { min-height: 32px; padding: 3px 9px; }
+    .status { font-weight: 700; white-space: nowrap; }
+    .status[data-status="有冲突"] { color: var(--amber); }
+    .status[data-status="已核对"] { color: var(--green); }
+    .status[data-status="缺证据"] { color: var(--muted); }
+    #message { min-height: 1.55em; margin: 8px 0 0; }
+    #message[data-error="true"] { color: #8b2c1b; font-weight: 700; }
+    .editors { margin-top: 18px; }
+    .panel { border: 1px solid var(--line); background: var(--sheet); padding: 16px; }
+    .panel p { margin: 7px 0 12px; }
+    .panel label { display: grid; gap: 4px; margin: 10px 0; }
+    .panel textarea { width: 100%; resize: vertical; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+    .editor-actions { margin-top: 12px; }
+    #delete { margin-inline-start: auto; color: #8b2c1b; border-color: #8b2c1b; }
+    footer { padding-block: 16px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer p { margin: 4px 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 640px) {
+      .page { width: calc(100% - 28px); }
+      .masthead-title, .fields { grid-template-columns: 1fr; gap: 0; }
+      .masthead-title a { margin: 7px 0 0; }
+      .counts > div { padding-inline: 8px; }
+      table { min-width: 640px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page">
+      <div class="masthead-title">
+        <h1 data-en="Delivery Evidence Check">交付核对台</h1>
+        <div><a href="https://github.com/m8500321/delivery-evidence-check/tree/main/field-kits" data-en="Practice kits">查看实操练习</a> · <a href="?lang=en" id="language" lang="en">English</a></div>
+      </div>
+      <p data-en="Trace each claim to its source, flag conflicts and gaps, and hand off the review.">给每项说法标出处，留出冲突和待确认项，再交给同事复核。</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section aria-label="操作">
+      <div class="toolbar">
+        <button type="button" id="add" class="primary" data-en="Add an item">新增核对项</button>
+        <button type="button" id="import" data-en="Import TSV">导入 TSV</button>
+        <button type="button" id="sample" data-en="View example">查看示例</button>
+        <button type="button" id="export" data-en="Export all as TSV" disabled>导出全部 TSV</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div class="editors">
+        <div id="import-panel" class="panel" hidden>
+          <h2 data-en="Import a review sheet">导入核对表</h2>
+          <p data-en="Select a file or paste UTF-8 TSV with headers. Loading replaces the current table.">选取文件或粘贴带表头的 UTF-8 TSV。载入将替换当前表。</p>
+          <label><span data-en="Choose a TSV file">选择 TSV 文件</span><input type="file" id="file" accept=".tsv,.txt,text/tab-separated-values,text/plain"></label>
+          <label><span data-en="TSV content">TSV 内容</span><textarea id="tsv" rows="5" spellcheck="false"></textarea></label>
+          <div class="editor-actions">
+            <button type="button" class="primary" id="apply-import" data-en="Load and replace current table">载入并替换当前表</button>
+            <button type="button" id="cancel-import" data-en="Back to table">返回核对表</button>
+          </div>
+          <p id="import-error" role="alert" hidden></p>
+        </div>
+
+        <form id="editor" class="panel" hidden>
+          <h2 id="editor-title">新增核对项</h2>
+          <div class="fields">
+            <label><span data-en="Item">交付项</span><input name="item" required maxlength="180"></label>
+            <label><span data-en="Proposed claim">拟交付内容</span><input name="claim" required maxlength="500"></label>
+            <label><span data-en="Source reference">来源定位</span><input name="evidence" maxlength="500"></label>
+            <label><span data-en="Review status">核对状态</span><select name="status"><option value="缺证据" data-en="Missing evidence">缺证据</option><option value="有冲突" data-en="Conflict">有冲突</option><option value="已核对" data-en="Checked">已核对</option></select></label>
+          </div>
+          <label><span data-en="Next action">下一步</span><input name="next" maxlength="500"></label>
+          <div class="editor-actions">
+            <button class="primary" type="submit" data-en="Save item">保存核对项</button>
+            <button type="button" id="cancel-edit" data-en="Cancel">取消</button>
+            <button type="button" id="delete" data-en="Delete this item" hidden>删除此项</button>
+          </div>
+          <p id="editor-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="ledger-title">
+      <div class="heading"><h2 id="ledger-title" data-en="Review sheet">核对表</h2><small class="subtle" id="visible-count">0 项</small></div>
+      <dl class="counts" aria-label="当前表全部状态">
+        <div><dt data-en="Checked">已核对</dt><dd id="verified-count">0</dd></div>
+        <div><dt data-en="Conflict">有冲突</dt><dd id="conflict-count">0</dd></div>
+        <div><dt data-en="Missing evidence">缺证据</dt><dd id="missing-count">0</dd></div>
+      </dl>
+      <div class="filters">
+        <label><span data-en="Search items">搜索核对项</span><input id="search" type="search"></label>
+        <label><span data-en="Status">状态</span><select id="filter"><option value="" data-en="All statuses">全部状态</option><option value="已核对" data-en="Checked">已核对</option><option value="有冲突" data-en="Conflict">有冲突</option><option value="缺证据" data-en="Missing evidence">缺证据</option></select></label>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="核对表，可横向滚动">
+        <table>
+          <thead><tr><th scope="col" data-en="Item">交付项</th><th scope="col" data-en="Proposed claim">拟交付内容</th><th scope="col" data-en="Source reference">来源定位</th><th scope="col" data-en="Review status">核对状态</th><th scope="col" data-en="Next action">下一步</th><th scope="col" data-en="Edit">操作</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p data-en="Editing and export run in this page. Export anything you want to keep before closing or reloading.">输入、核对和导出都在当前页面运行。关闭或刷新页面之前，请导出需要保留的内容。</p>
+    <p><span data-en="Made by CChello">CChello 整理</span> · <a href="https://github.com/m8500321/delivery-evidence-check/issues/new" data-en="Report a tool issue">反馈工具问题</a><span data-en=". Please leave real client materials out of reports.">。请勿附上真实客户材料。</span></p>
+  </footer>
+
+  <script>
+    'use strict';
+
+    const columns = ['交付项', '拟交付内容', '来源定位', '核对状态', '下一步'];
+    const englishColumns = ['Item', 'Proposed claim', 'Source reference', 'Review status', 'Next action'];
+    const keys = ['item', 'claim', 'evidence', 'status', 'next'];
+    const statusCounters = new Map([['已核对', 'verified-count'], ['有冲突', 'conflict-count'], ['缺证据', 'missing-count']]);
+    const englishStatuses = new Map([['已核对', 'Checked'], ['有冲突', 'Conflict'], ['缺证据', 'Missing evidence']]);
+    const starterRows = [
+      ['新版上架尺寸', 'TR-01 宽 32 cm、深 18 cm', '运营确认单 O01', '已核对', '把尺寸同步到中英文页面'],
+      ['历史商品页尺寸', '旧稿的 34 cm 与审批结果冲突', '供应商初稿 S01 / 运营确认单 O01', '有冲突', '撤回旧尺寸，替换后复查'],
+      ['承重上限', '8 kg 缺检测报告，暂不发布', '供应商初稿 S02 / 运营确认单 O02', '缺证据', '向供应商索要报告，再由运营审批'],
+    ];
+    const englishStarterRows = [
+      ['Current listing dimensions', 'TR-01 is 32 cm wide and 18 cm deep', 'Operations approval O01', '已核对', 'Update both language versions'],
+      ['Previous listing dimensions', '34 cm in the old draft disagrees with the approval', 'Supplier draft S01 / Approval O01', '有冲突', 'Replace the old dimension and recheck'],
+      ['Weight limit', 'Hold the 8 kg claim pending test evidence', 'Supplier draft S02 / Approval O02', '缺证据', 'Request a test report and resubmit for approval'],
+    ];
+
+    const find = id => document.getElementById(id);
+    const english = new URLSearchParams(location.search).get('lang') === 'en';
+    const translate = (zh, en) => english ? en : zh;
+    const editor = find('editor');
+    const importPanel = find('import-panel');
+    const importError = find('import-error');
+    const editorError = find('editor-error');
+    const table = find('rows');
+    const message = find('message');
+    let rows = [];
+    let editing = null;
+    let editTrigger = null;
+    let readRequest = 0;
+
+    function showMessage(text, isError = false) {
+      message.textContent = text;
+      message.dataset.error = String(isError);
+    }
+
+    function showPanelError(node, text = '') {
+      node.textContent = text;
+      node.hidden = !text;
+    }
+
+    function validate(values) {
+      const [item, claim, source, status] = values;
+      if (!item || !claim) throw new Error(translate('请填写交付项和拟交付内容。', 'Enter an item and a proposed claim.'));
+      if (!statusCounters.has(status)) throw new Error(translate('状态只能是已核对、有冲突或缺证据。', 'Use Checked, Conflict, or Missing evidence.'));
+      if (status === '已核对' && !source) throw new Error(translate('已核对的条目需要填写来源定位。', 'Checked items require a source reference.'));
+      if (values.some(value => value.includes('\t'))) throw new Error(translate('字段不能包含制表符。', 'Fields cannot contain tabs.'));
+    }
+
+    function parseTsv(value) {
+      const lines = value.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/);
+      const header = lines.shift().trim();
+      if (header !== columns.join('\t') && header !== englishColumns.join('\t')) {
+        throw new Error(translate('表头需要依次为：' + columns.join('、') + '。', 'Expected these headers in order: ' + englishColumns.join(', ') + '.'));
+      }
+      const parsed = [];
+      lines.forEach((line, index) => {
+        if (!line.trim()) return;
+        const values = line.split('\t').map(cell => cell.trim());
+        try {
+          if (values.length !== columns.length) throw new Error(translate('需要正好五列。', 'Expected exactly five columns.'));
+          for (const [key, label] of englishStatuses) {
+            if (values[3] === label) values[3] = key;
+          }
+          validate(values);
+        } catch (error) {
+          throw new Error(translate('第 ' + (index + 2) + ' 行：', 'Line ' + (index + 2) + ': ') + error.message);
+        }
+        parsed.push(values);
+      });
+      if (!parsed.length) throw new Error(translate('表里还没有核对项。', 'The table has no review items.'));
+      return parsed;
+    }
+
+    function render() {
+      const counts = new Map([...statusCounters.keys()].map(status => [status, 0]));
+      const filter = find('filter').value;
+      const query = find('search').value.trim().toLocaleLowerCase();
+      const visible = document.createDocumentFragment();
+      let visibleCount = 0;
+
+      rows.forEach((values, index) => {
+        const status = values[3];
+        counts.set(status, counts.get(status) + 1);
+        if (filter && filter !== status) return;
+        const content = english ? values.with(3, englishStatuses.get(status)) : values;
+        if (query && !content.some(value => value.toLocaleLowerCase().includes(query))) return;
+
+        const row = document.createElement('tr');
+        values.forEach((value, column) => {
+          const cell = row.insertCell();
+          cell.textContent = content[column] || '—';
+          if (column === 3) {
+            cell.className = 'status';
+            cell.dataset.status = value;
+          }
+        });
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.textContent = translate('编辑', 'Edit');
+        edit.dataset.index = String(index);
+        edit.setAttribute('aria-label', translate('编辑', 'Edit ') + values[0]);
+        row.insertCell().append(edit);
+        visible.append(row);
+        visibleCount++;
+      });
+
+      table.replaceChildren(visible);
+      if (!visibleCount) {
+        const row = table.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 6;
+        cell.textContent = rows.length ? translate('没有匹配项。', 'No matching items.') : translate('还没有核对项。可以新增一项、导入表格或查看示例。', 'Add an item, import a table, or open the example to get started.');
+      }
+      counts.forEach((count, status) => { find(statusCounters.get(status)).textContent = String(count); });
+      find('visible-count').textContent = translate('显示 ' + visibleCount + ' / ' + rows.length + ' 项', visibleCount + ' of ' + rows.length + ' items');
+      find('export').disabled = !rows.length;
+    }
+
+    function dismissImport() {
+      readRequest++;
+      importPanel.hidden = true;
+    }
+
+    function openImport(value = '') {
+      readRequest++;
+      editor.hidden = true;
+      importPanel.hidden = false;
+      showPanelError(importError);
+      find('file').value = '';
+      find('tsv').value = value;
+      find('apply-import').disabled = false;
+      find('tsv').focus();
+    }
+
+    function openEditor(index, trigger) {
+      dismissImport();
+      editing = index;
+      editTrigger = trigger;
+      const values = index === null ? ['', '', '', '缺证据', ''] : rows[index];
+      keys.forEach((key, column) => { editor.elements.namedItem(key).value = values[column]; });
+      find('editor-title').textContent = index === null ? translate('新增核对项', 'Add an item') : translate('编辑核对项', 'Edit item');
+      find('delete').hidden = index === null;
+      showPanelError(editorError);
+      editor.hidden = false;
+      editor.elements.namedItem('item').focus();
+    }
+
+    function closeEditor() {
+      editor.hidden = true;
+      (editTrigger && editTrigger.isConnected ? editTrigger : find('add')).focus();
+    }
+
+    function serializeRows(values) {
+      const localized = english ? values.map(row => row.with(3, englishStatuses.get(row[3]))) : values;
+      return [english ? englishColumns : columns, ...localized].map(line => line.join('\t')).join('\n');
+    }
+
+    function downloadTsv() {
+      const spreadsheetSafe = rows.map(row => row.map(value => /^[=+@-]/.test(value) ? "'" + value : value));
+      const data = new Blob(['\uFEFF', serializeRows(spreadsheetSafe), '\n'], {type: 'text/tab-separated-values;charset=utf-8'});
+      const url = URL.createObjectURL(data);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'delivery-evidence.tsv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showMessage(translate('已导出 ' + rows.length + ' 项。', 'Exported ' + rows.length + ' items.'));
+    }
+
+    find('add').addEventListener('click', event => openEditor(null, event.currentTarget));
+    find('import').addEventListener('click', () => openImport());
+    find('sample').addEventListener('click', () => openImport(serializeRows(english ? englishStarterRows : starterRows)));
+    find('export').addEventListener('click', downloadTsv);
+    find('filter').addEventListener('change', render);
+    find('search').addEventListener('input', render);
+
+    table.addEventListener('click', event => {
+      const trigger = event.target.closest('button[data-index]');
+      if (trigger) openEditor(Number(trigger.dataset.index), trigger);
+    });
+
+    find('cancel-import').addEventListener('click', () => { dismissImport(); find('import').focus(); });
+    find('cancel-edit').addEventListener('click', closeEditor);
+    find('file').addEventListener('change', async event => {
+      const file = event.currentTarget.files[0];
+      if (!file) return;
+      const request = ++readRequest;
+      find('tsv').value = '';
+      find('apply-import').disabled = true;
+      try {
+        const data = new TextDecoder('utf-8', {fatal: true}).decode(await file.arrayBuffer());
+        if (readRequest !== request) return;
+        find('tsv').value = data;
+        showPanelError(importError);
+      } catch {
+        if (readRequest === request) showPanelError(importError, translate('无法读取文件，请使用 UTF-8 编码的 TSV。', 'Could not read the file. Use a UTF-8 TSV file.'));
+      } finally {
+        if (readRequest === request) find('apply-import').disabled = false;
+      }
+    });
+
+    find('apply-import').addEventListener('click', () => {
+      try {
+        rows = parseTsv(find('tsv').value);
+      } catch (error) {
+        showPanelError(importError, error.message);
+        return;
+      }
+      find('filter').value = '';
+      find('search').value = '';
+      dismissImport();
+      render();
+      find('import').focus();
+      showMessage(translate('已载入 ' + rows.length + ' 项。', 'Loaded ' + rows.length + ' items.'));
+    });
+
+    editor.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = keys.map(key => editor.elements.namedItem(key).value.trim());
+      try {
+        validate(values);
+      } catch (error) {
+        showPanelError(editorError, error.message);
+        return;
+      }
+      if (editing === null) rows.push(values);
+      else rows[editing] = values;
+      render();
+      closeEditor();
+      showMessage(translate('已保存核对项。', 'Item saved.'));
+    });
+
+    find('delete').addEventListener('click', () => {
+      rows.splice(editing, 1);
+      render();
+      closeEditor();
+      showMessage(translate('已删除核对项。', 'Item deleted.'));
+    });
+
+    if (english) {
+      document.documentElement.lang = 'en';
+      document.title = 'Delivery Evidence Check';
+      document.querySelectorAll('[data-en]').forEach(node => { node.textContent = node.dataset.en; });
+      const language = find('language');
+      language.href = '?lang=zh';
+      language.lang = 'zh-CN';
+      language.textContent = '简体中文';
+      document.querySelector('.table-wrap').setAttribute('aria-label', 'Review table, scroll horizontally');
+      document.querySelector('.counts').setAttribute('aria-label', 'Counts for the full table');
+      document.querySelector('section').setAttribute('aria-label', 'Actions');
+    }
+    render();
+  </script>
+</body>
+</html>

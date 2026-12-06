@@ -1,0 +1,27 @@
+# 交付核对台 · Delivery Evidence Check
+
+给商品页、客户需求和实验记录中的每条说法标出处。记录冲突或证据缺口，导出一张同事能独立复核的交付表。
+
+[打开中文核对台](https://m8500321.github.io/delivery-evidence-check/) · [Open in English](https://m8500321.github.io/delivery-evidence-check/?lang=en) · [下载离线 HTML / Download for offline use](https://github.com/m8500321/delivery-evidence-check/releases/latest/download/delivery-evidence-check.html)
+
+## 开始
+
+1. 点击「查看示例」并载入，看看一条已核对记录、一条冲突和一条证据缺口长什么样。
+2. 选一套练习。先读输入，记下交付项、可公开的说法和对应原文。做完再导入练习附带的 `ledger.tsv` 对照。
+3. 改用你自己的公开或脱敏材料。填来源定位、选择状态、写下一步。在关闭页面前导出 TSV。
+
+| 任务 | 练习材料 | 要解决的判断 |
+| --- | --- | --- |
+| 代运营周交付验收 | [代运营周交付验收](field-kits/代运营周交付验收/) | 新增语言、预算和发布动作，哪些真正获批，哪些要补件？ |
+| 用户访谈到产品验收 | [产品访谈证据到需求验收](field-kits/product-interview-acceptance/) | 访谈希望和试点范围冲突时，怎样形成可测试的需求？ |
+| 实验交接和补跑 | [科研实验复现交接](field-kits/research-reproduction-handoff/) | 找出唯一可比的种子，给出可以照着执行的补跑清单。 |
+
+核对台可直接打开单个 HTML 文件，提供中英界面，并接受中英两种 TSV 表头。每行五列，按「交付项、拟交付内容、来源定位、核对状态、下一步」排列。状态为「已核对」「有冲突」「缺证据」。工具检查表格式和状态，只由复核者判断原文是否支持某条说法。导出会用一个前导单引号隔离以 `=`、`+`、`-` 或 `@` 开头的字段，以避免表格软件当成公式解析。
+
+## Quick start in English
+
+Delivery Evidence Check is a free browser tool for keeping proposed claims next to their references. Open the example, load the three rows, and try changing a row or filtering for conflicts. To use it for your own work, add items one by one or import UTF-8 TSV using these columns in order: `Item`, `Proposed claim`, `Source reference`, `Review status`, `Next action`. Review status can be `Checked`, `Conflict`, or `Missing evidence`. A checked item requires a source reference. The checker records human decisions and validates table structure.
+
+The built-in example is available in English. The case materials linked above are in Simplified Chinese. The downloadable standalone HTML works without a network connection. The app has no account, telemetry, or file upload to a server. Export your table before leaving or switching languages. Please use synthetic or authorized materials and keep client data out of public bug reports.
+
+Made by CChello. [Report a reproducible tool issue](https://github.com/m8500321/delivery-evidence-check/issues/new).

@@ -1,0 +1,6 @@
+交付项	拟交付内容	来源定位	核对状态	下一步
+比较口径	两方法使用 B42-v2、dev、阈值 0.50、macro-F1，种子 11、23、37 各自成对比较。	inputs/method.md#M01、inputs/method.md#M02	已核对	补跑时把这些字段与运行状态一并记录。
+种子 11	同条件 A 0.74、B 0.76，单个种子的 B 减 A 为 +0.02。	inputs/method.md#M02、inputs/runs.tsv#R01、inputs/runs.tsv#R02	已核对	保留该对运行编号；现阶段只报告单种子差。
+种子 23	B 用了 0.55 阈值，A 和既定方案是 0.50，当前两条分数不可比。	inputs/method.md#M01、inputs/method.md#M02、inputs/runs.tsv#R03、inputs/runs.tsv#R04	有冲突	按 B42-v2、dev、种子 23、阈值 0.50 补跑 B，记录 macro-F1。
+种子 37	只看到 A 0.73，现有跑分表缺少 B 的记录。	inputs/method.md#M01、inputs/method.md#M02、inputs/runs.tsv#R05、inputs/runs.tsv	缺证据	按 B42-v2、dev、种子 37、阈值 0.50 补跑 B，记录 macro-F1。
+三种子汇总结论	草稿按两条 B 和三条 A 各自求平均，和三对种子逐一计算差值的规则冲突。	inputs/method.md#M03、inputs/review-note.md#N01、inputs/review-note.md#N02、inputs/runs.tsv	有冲突	暂报种子 11；补跑验证后计算三个成对差值的算术平均。

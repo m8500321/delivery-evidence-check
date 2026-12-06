@@ -1,0 +1,6 @@
+交付项	拟交付内容	来源定位	核对状态	下一步
+导出范围	500 行上限内，CSV 只导出满足已生效队列和状态筛选、且当前角色有权限的工单。	inputs/interview-notes.md#I01、inputs/pilot-brief.md#P01	已核对	准备可见匹配、无权限匹配、有权限不匹配三组记录；验证输出编号集合。
+文件列	列顺序为工单编号、状态、下一处理人、更新时间。抽查列值与当前角色查看的原工单一致。	inputs/interview-notes.md#I02、inputs/pilot-brief.md#P02	已核对	用同一角色抽查 CSV 表头和工单列值。
+无结果行为	筛选结果为零时，按钮置灰并显示没有符合条件的工单，未生成文件。	inputs/pilot-brief.md#P03	已核对	构造零匹配筛选；检查按钮、说明和下载行为。
+联系方式	夜班希望加手机号后四位，试点规定排除联系方式及截断形式。当前按试点限制验收。	inputs/interview-notes.md#I03、inputs/pilot-brief.md#P02	有冲突	蒋禾与何清确认能否用已有工单编号解决区分问题，记录决策。
+下载速度	三秒是访谈偏好，五次小样没有提供 500 行条件下的耗时和已确认阈值。	inputs/interview-notes.md#I04、inputs/pilot-brief.md#P01、inputs/pilot-brief.md#P04	缺证据	蒋禾确定环境、计时起止、500 行样本和验收阈值。

@@ -1,0 +1,6 @@
+记录编号	方法	数据版本	划分	种子	阈值	指标	结果	状态
+R01	A	B42-v2	dev	11	0.50	macro-F1	0.74	完成
+R02	B	B42-v2	dev	11	0.50	macro-F1	0.76	完成
+R03	A	B42-v2	dev	23	0.50	macro-F1	0.75	完成
+R04	B	B42-v2	dev	23	0.55	macro-F1	0.80	完成
+R05	A	B42-v2	dev	37	0.50	macro-F1	0.73	完成
