@@ -18,6 +18,8 @@
 - [CSV 金额导入前核对原值](field-kits/csv-amount-review.zh-CN.md) 逐行区分有效金额、缺值和需要回查的格式。
 - [CSV 金额复核台](https://claudeu.com/tools/csv-review/) 可以在浏览器粘贴或读取 UTF-8 CSV/TSV 并导出逐行复核结果。
 
+- [周报流水复核 Skill](skills/)可安装到项目，附三份合成账单和只读复算脚本。
+
 ## 开始
 
 1. 点击「查看示例」并载入，看看一条已核对记录、一条冲突和一条证据缺口长什么样。
