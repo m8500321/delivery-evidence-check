@@ -10,6 +10,8 @@
 
 [代运营周报复算器](https://m8500321.github.io/delivery-evidence-check/weekly/)接受线索和收退款 TSV，复算净成交和回款。[口径与可下载算例](https://m8500321.github.io/delivery-evidence-check/weekly/guide.html)
 
+[做一道两分钟核对题](https://claudeu.com/practice/?utm_source=delivery-evidence-check&utm_medium=owned_tool&utm_campaign=task-starter)。先在浏览器核对周报、扫描件改名或 PPT 指标，再复制合成材料给你使用的工具。
+
 ## 开始
 
 1. 点击「查看示例」并载入，看看一条已核对记录、一条冲突和一条证据缺口长什么样。
