@@ -1,5 +1,9 @@
 # 交付核对台 · Delivery Evidence Check
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/GitHub%20Pages-在线核对台-orange.svg)](https://m8500321.github.io/delivery-evidence-check/)
+[![Offline Ready](https://img.shields.io/badge/Offline-Single%20HTML-green.svg)](https://github.com/m8500321/delivery-evidence-check/releases/latest/download/delivery-evidence-check.html)
+
 给商品页、客户需求和实验记录中的每条说法标出处。记录冲突或证据缺口，导出一张同事能独立复核的交付表。
 
 [打开中文核对台](https://m8500321.github.io/delivery-evidence-check/) · [Open in English](https://m8500321.github.io/delivery-evidence-check/?lang=en) · [下载离线 HTML / Download for offline use](https://github.com/m8500321/delivery-evidence-check/releases/latest/download/delivery-evidence-check.html)
@@ -42,4 +46,13 @@ Delivery Evidence Check is a free browser tool for keeping proposed claims next 
 
 The built-in example is available in English. The case materials linked above are in Simplified Chinese. The downloadable standalone HTML works without a network connection. The app has no account, telemetry, or file upload to a server. Export your table before leaving or switching languages. Please use synthetic or authorized materials and keep client data out of public bug reports.
 
-Made by CChello. [Report a reproducible tool issue](https://github.com/m8500321/delivery-evidence-check/issues/new).
+## 相关开源工具与许可
+
+本仓库采用 [MIT License](LICENSE) 开源，由 [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check) 团队及社区贡献者维护（提供面向 Windows / macOS 的官方原版 Claude 桌面版网关接入服务）。
+
+配套开源工具：
+- [`claude-cowork-cn-workflows`](https://github.com/m8500321/claude-cowork-cn-workflows)：Claude 桌面版 Cowork 中文工作流模板库（含周报多表核对、文献矩阵与财报对比）
+- [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit)：Claude 桌面版只读环境体检脚本与封号/KYC 诊断台
+- [`token-bill-check`](https://github.com/m8500321/token-bill-check)：四类 Token 按量账单高精度核对器
+
+Made by [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check). [Report a reproducible tool issue](https://github.com/m8500321/delivery-evidence-check/issues/new).
