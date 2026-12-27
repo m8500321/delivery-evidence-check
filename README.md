@@ -1,7 +1,9 @@
 # 交付核对台 · Delivery Evidence Check
 
+[![CI](https://github.com/m8500321/delivery-evidence-check/actions/workflows/test.yml/badge.svg)](https://github.com/m8500321/delivery-evidence-check/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/GitHub%20Pages-在线核对台-orange.svg)](https://m8500321.github.io/delivery-evidence-check/)
+[![Claude 5.6 Ready](https://img.shields.io/badge/Claude_5.6-1M_Context_Evidence_QA-38bdf8.svg)](https://cchello.com/docs/claude-opus-5-6-sonnet-5-6?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check&utm_content=readme_badge)
 [![Offline Ready](https://img.shields.io/badge/Offline-Single%20HTML-green.svg)](https://github.com/m8500321/delivery-evidence-check/releases/latest/download/delivery-evidence-check.html)
 
 给商品页、客户需求和实验记录中的每条说法标出处。记录冲突或证据缺口，导出一张同事能独立复核的交付表。
@@ -51,8 +53,10 @@ The built-in example is available in English. The case materials linked above ar
 本仓库采用 [MIT License](LICENSE) 开源，由 [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check) 团队及社区贡献者维护（提供面向 Windows / macOS 的官方原版 Claude 桌面版网关接入服务）。
 
 配套开源工具：
-- [`claude-cowork-cn-workflows`](https://github.com/m8500321/claude-cowork-cn-workflows)：Claude 桌面版 Cowork 中文工作流模板库（含周报多表核对、文献矩阵与财报对比）
-- [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit)：Claude 桌面版只读环境体检脚本与封号/KYC 诊断台
-- [`token-bill-check`](https://github.com/m8500321/token-bill-check)：四类 Token 按量账单高精度核对器
+- [`claude-5-6-toolkit`](https://github.com/m8500321/claude-5-6-toolkit)：Claude Opus 5.6 / Sonnet 5.6 破坏性参数迁移、512-token 缓存状态栏与 `PreToolUse` 安全网（[在线工作台](https://m8500321.github.io/claude-5-6-toolkit/)）
+- [`agent-skills-zh`](https://github.com/m8500321/agent-skills-zh)：Addy Osmani 12.7 万★ 26 套生产级工程 Skill 中文与 5.6 适配版（[在线浏览器](https://m8500321.github.io/agent-skills-zh/)）
+- [`claude-cowork-cn-workflows`](https://github.com/m8500321/claude-cowork-cn-workflows)：10 套 Claude 桌面版 Cowork 中文工作流模板库（含 5.6 迁移、周报多表核对、文献矩阵与财报对比）
+- [`claude-desktop-cn-toolkit`](https://github.com/m8500321/claude-desktop-cn-toolkit)：Claude 桌面版 `20.3155.1` 只读环境体检脚本与封号/KYC 诊断台
+- [`token-bill-check`](https://github.com/m8500321/token-bill-check)：四类 Token 按量账单高精度核对器（已支持 Opus/Sonnet 5.6）
 
-Made by [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check). [Report a reproducible tool issue](https://github.com/m8500321/delivery-evidence-check/issues/new).
+延伸阅读：[Claude Opus 5.6 & Sonnet 5.6 1M 长上下文交付与防幻觉实测指南](https://cchello.com/docs/claude-opus-5-6-sonnet-5-6?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check&utm_content=readme_56_guide) · Made by [CChello](https://cchello.com/?utm_source=github&utm_medium=oss&utm_campaign=delivery_evidence_check). [Report a reproducible tool issue](https://github.com/m8500321/delivery-evidence-check/issues/new).
